@@ -491,6 +491,10 @@ VROUTE[4].mech = {                                       // 북극: 썰매로 �
 Object.assign(Q, DEATH_Q);
 VROUTE.splice(0, VROUTE.length, VROUTE[0], VROUTE[1], VROUTE[2], VROUTE[3], DEATHS.clerval, DEATHS.elizabeth, DEATHS.cemetery, VROUTE[4], DEATHS.cabin, DEATHS.pyre);
 CREATURE.splice(0, CREATURE.length, CREATURE[0], CREATURE[1], CREATURE[3], CREATURE[2], DEATHS.reject, DEATHS.william, CREATURE[4], CREATURE[5], DEATHS.wake, DEATHS.pyre);   // 원문: 마을에서 쫓겨난 뒤 오두막에 숨음
+// 장면 사이에 흐른 시간 (원문의 날짜·계절에서 셈). 같은 날 이어지는 장면은 없음
+[[CREATURE, { 2: ['겨울'], 3: ['그날 밤'], 4: ['사계절이 지나고'], 5: ['이듬해 봄'], 6: ['석 달 뒤'], 7: ['몇 해 뒤'], 8: ['한 달 남짓 뒤'] }],
+ [VROUTE, { 1: ['1년 반 뒤', '동생 윌리엄이 살해됐다는 편지가 왔다'], 2: ['석 달 뒤'], 3: ['1년 뒤'], 4: ['며칠 뒤'], 5: ['이듬해'], 6: ['몇 달 뒤'], 7: ['몇 달을 쫓은 끝에'],
+   8: ['한 달 남짓 뒤', '프랑켄슈타인의 건강도', '하루가 다르게 쇠하고 있습니다.'] }]].forEach(([r, m]) => Object.entries(m).forEach(([i, l]) => { r[i].later = l; }));
 let route = 'creature', sel = 0;
 
 // ───────── 상태 ─────────
@@ -506,6 +510,7 @@ function makeBg(s) {                                    // 장면 배경 + 바�
   return c;
 }
 function enter(i) {
+  later = i !== scene && ROUTES[route][i].later ? 130 : 0;   // 실패해서 다시 할 때는 안 나옴
   M = {}; failT = 0; scene = i; me.x = 24; me.dir = 1; cam = 0; read = new Set(); raftX = 0;
   const s = S(); bgCache = makeBg(s);
   farCache = null;
@@ -515,7 +520,7 @@ function enter(i) {
   title = 30;                                            // 장면 이름 잠깐
   s.mech && s.mech.init(M);
 }
-let title = 0, flash = 0;
+let title = 0, flash = 0, later = 0;                     // later: 장면 사이 검은 화면 「얼마 뒤」가 남은 시간
 
 // ───────── 처음: 만들어지는 장면 (원문 4장) ─────────
 let intro = null;                                        // { b: 장면 번호, t: 그 장면 안 시간 }
@@ -612,6 +617,7 @@ function act() {
   if (howto) { howto = false; return; }
   if (scene < 0 && !intro) { startIntro(); return; }
   if (ending >= 3) { ending = 0; scene = -1; box = null; boxEl.classList.remove('on'); return; }
+  if (later) { later = Math.min(later, 12); return; }
   if (box) { stepBox(); return; }
   if (failT) return;                                     // 실패 화면 중엔 읽기 X
   if (ending) return;
@@ -656,6 +662,7 @@ function update() {
   t++;
   if (intro) { intro.t++; drops.forEach(d => { d.y += 4; d.x -= 1; if (d.y > HH) { d.y = -4; d.x = Math.random() * W; } if (d.x < 0) d.x += W; }); return; }
   if (scene < 0) return;
+  if (later) { later--; return; }
   const s = S();
   if (title) title--;
   if (failT) { if (--failT === 0) enter(scene); return; }
@@ -691,6 +698,7 @@ function draw() {
   if (howto) { const port = document.body.classList.contains('port'); ctx.save(); ctx.translate(0, port ? 0 : (HH - H) / 2); drawHow(); ctx.restore(); return; }   // 조작법 세로 가운데 (폰 세로는 아래가 잘리니 위에)
   if (intro) return drawIntro();
   if (scene < 0) return drawTitle();
+  if (later) return drawLater();
   const s = S(), cx = Math.round(cam);
   if (farCache) ctx.drawImage(farCache, -Math.round(cam * PAR), 0);
   ctx.drawImage(bgCache, -cx, 0);
@@ -773,6 +781,12 @@ function drawHow() {                                    // 위아래로 쌓음 (
 }
 
 
+function drawLater() {                                   // 장면 사이에 흐른 시간
+  const [big, ...sub] = S().later; ctx.textAlign = 'center'; ctx.fillStyle = '#ece6d6'; ctx.font = '12px Galmuri';
+  ctx.globalAlpha = Math.max(0, Math.min(1, (130 - later) / 20, later / 12));
+  const y = HH / 2 - sub.length * 8 + 4; ctx.fillText(big, W / 2, y);
+  ctx.globalAlpha *= 0.55; sub.forEach((l, i) => ctx.fillText(l, W / 2, y + 22 + i * 16)); ctx.globalAlpha = 1; ctx.textAlign = 'left';
+}
 function drawTitle() {                                   // 시점 고르기: 두 선택지만 화면 가운데
   ctx.fillStyle = '#ece6d6'; ctx.textAlign = 'center'; ctx.font = '12px Galmuri';
   const narrow = W < 200, cy = HH / 2;
@@ -798,7 +812,7 @@ function logoTick() {                                    // 타이틀: 첫 화�
 function hintTick() {                                    // 지금 할 일 한 줄 (상자 열렸을 땐 숨김)
   let h = '';
   if (ending === 5) h = '';
-  else if (scene >= 0 && !box && !ending) { const s = S(); h = failT ? (s.mech && s.mech.hint(M)) || '' : (s.mech && s.mech.hint(M)) || ''; }
+  else if (scene >= 0 && !box && !ending && !later) { const s = S(); h = failT ? (s.mech && s.mech.hint(M)) || '' : (s.mech && s.mech.hint(M)) || ''; }
   h = K(h);
   if (hintEl.textContent !== h) hintEl.textContent = h;
   hintEl.classList.toggle('on', !!h && !box);
