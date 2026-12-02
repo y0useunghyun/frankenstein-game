@@ -78,10 +78,10 @@
     font-family: var(--batang); font-size: 17px; color: #ece6d6; }
   #turn i { width: 58px; height: 34px; border: 3px solid #ece6d6; border-radius: 6px; animation: turn 2.4s steps(1) infinite; }
   @keyframes turn { 50% { transform: rotate(90deg); } }
-  @media (pointer: coarse) and (orientation: landscape) { #turn { display: flex; } }
+  @media (pointer: coarse) and (orientation: landscape) and (max-height: 520px) { #turn { display: flex; } }   /* 폰 가로만 (아이패드 가로는 그대로 플레이) */
   /* 손가락 버튼 (폰) */
   .pad { position: fixed; bottom: max(16px, env(safe-area-inset-bottom)); display: none; gap: 8px; }
-  .pad button { width: 52px; height: 52px; border: 3px solid #ece6d6; background: #0b0a0daa; color: #ece6d6; font: 22px Galmuri, monospace; }
+  .pad button { -webkit-touch-callout: none; touch-action: none; width: 52px; height: 52px; border: 3px solid #ece6d6; background: #0b0a0daa; color: #ece6d6; font: 22px Galmuri, monospace; }
   .pad button:active { background: #ece6d6; color: #0b0a0d; }
   #padL { left: 12px; } #padR { right: 12px; }
   @media (pointer: coarse) { .pad { display: flex; } }
@@ -193,10 +193,11 @@ const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 function fit() {                                         // 정수 배율로 꽉 차게
   W = 256; if (cv.width !== W) cv.width = W;          // 폰도 컴퓨터와 같은 화면
   const land = document.body.classList.contains('landing');
-  const port = !land && matchMedia('(pointer: coarse)').matches;      // 폰(세로로만 함): 게임기 배치
+  const coarse = matchMedia('(pointer: coarse)').matches, port = !land && coarse && innerHeight >= innerWidth;   // 터치 세로: 게임기 배치
   document.body.classList.toggle('port', port);
-  const f = land ? Math.min(innerWidth * 0.86 / W, (innerHeight - 150) / H, 3.2) : port ? innerWidth / W : Math.min(innerWidth / W, innerHeight / HH);
-  const s = f >= 2 ? Math.floor(f) : f;   // 크면 정수 배율, 폰 세로는 꽉 차게
+  const side = !land && coarse && !port ? 2 * 140 : 0;   // 터치 가로(태블릿): 양옆 버튼 자리
+  const f = land ? Math.min(innerWidth * 0.86 / W, (innerHeight - 150) / H, 3.2) : port ? innerWidth / W : Math.min((innerWidth - side) / W, innerHeight / HH);
+  const s = f >= 2 && !coarse ? Math.floor(f) : f;   // 컴퓨터는 정수 배율, 터치 기기는 꽉 차게
   cv.style.width = W * s + 'px'; cv.style.height = HH * s + 'px';
   const wr = document.getElementById('wrap'); wr.style.setProperty('--ch', H * s + 'px'); wr.style.setProperty('--cw', W * s + 'px'); wr.style.setProperty('--px', s); wr.style.setProperty('--bp', Math.max(1, Math.round(s * 0.7 * 2) / 2));
   wr.style.setProperty('--lw', Math.min(W * s * 0.82, H * s * 0.42 * 320 / 150) + 'px');   // 타이틀: 창 폭 82% 또는 높이 42% 중 작은 쪽
@@ -675,7 +676,7 @@ function update() {
 
 function draw() {
   ctx.fillStyle = '#0b0a0d'; ctx.fillRect(0, 0, W, HH);
-  if (howto) { ctx.save(); ctx.translate(0, (HH - H) / 2); drawHow(); ctx.restore(); return; }   // 조작법도 세로 가운데
+  if (howto) { const port = document.body.classList.contains('port'); ctx.save(); ctx.translate(0, port ? 0 : (HH - H) / 2); drawHow(); ctx.restore(); return; }   // 조작법 세로 가운데 (폰 세로는 아래가 잘리니 위에)
   if (intro) return drawIntro();
   if (scene < 0) return drawTitle();
   const s = S(), cx = Math.round(cam);
