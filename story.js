@@ -1,5 +1,5 @@
-// 죽음들. 빅토르의 길: 유스틴 · 클레르발 · 엘리자베트 · 묘지 · 빅토르. 두 길 모두의 끝: 괴물의 장작더미. (index.html보다 먼저 불러옴. 안쪽 함수는 게임이 돌 때 index.html 것을 씀)
-// 원문: 김선형 옮김. 추출 오타만 고침 (스스러→스스로, 윌턴→월턴, 했으니→했으나)
+// 죽음들. 빅토르의 길: 클레르발 · 엘리자베트 · 묘지 · 빅토르. 두 길 모두의 끝: 괴물의 장작더미. (index.html보다 먼저 불러옴. 안쪽 함수는 게임이 돌 때 index.html 것을 씀)
+// 원문: 김선형 옮김. 추출 오타만 고침 (윌턴→월턴, 했으니→했으나)
 const DEATH_Q = {
   born:    ['이상한 감정들이 복합적으로 나를 사로잡았고, 나는 동시에 보고 느끼고 듣고 냄새를 맡았다.', '나는 걸었고, 아래로 내려갔던 것 같다.'],
   plea:    ['‘지금이 바로 그때입니다! 저를 구해주세요, 보호해주세요! 제가 찾는 친구들은 바로 선생님과 가족분들입니다!’', '‘하느님 맙소사!’ 노인이 외쳤다. ‘대체 누구십니까?’'],
@@ -13,12 +13,9 @@ const DEATH_Q = {
   ask:     ['“나를 위해 여자를 만들어달라. 내 존재에 필요한 공감을 함께 나누며 살아갈 수 있도록.”'],
   seen:    ['그때 문득 고개를 든 나는 달빛에 비친 악마가 창틀에 서 있는 모습을 보았다.'],
   floe:    ['그리고 지진처럼 엄청난 충격과 함께 빙하가 쩍 쪼개져 어마어마한 굉음을 내며 갈라졌다.'],
-  justine: ['“도련님, 이렇게 저를 찾아주시다니 정말 친절하시군요. 제가 유죄라고 믿지는 않으셨으면 좋겠어요.”'],
-  mute:    ['나는 대답할 수가 없었다.', '하지만 진짜 살인자인 나는 가슴에 살아있는 불사영생의 벌레를 안고 있었다.'],
-  hanged:  ['유스틴은 죽었다.', '그녀는 영면에 들었고, 나는 살아 있었다.'],
   clerval: ['생명이 없는 앙리 클레르발의 시신이 내 앞에 축 늘어져 있는 모습을 보는 순간, 재판도, 동석한 치안판사와 증인들의 존재도 뇌리에서 꿈처럼 사라져버리고 말았다.',
             '“내가 만든 살인 기계가 자네마저, 사랑하는 앙리, 자네 목숨마저 앗아가버렸단 말인가?”'],
-  fever:   ['두 달 동안 사경을 헤매며 누워 있었다.', '나는 스스로 윌리엄, 유스틴, 그리고 클레르발의 살인자라고 소리쳤다.'],
+  fever:   ['두 달 동안 사경을 헤매며 누워 있었다.', '어떤 때는 괴물의 손가락이 목덜미를 벌써 그러쥐고 있다는 느낌이 들어, 번뇌와 고통에 큰 소리로 비명을 지르기도 했다.'],
   fear:    ['“오늘밤만 지나면 모든 게 안전해질 거야. 하지만 오늘밤은 무서워. 끔찍하게 무서운 밤이야.”'],
   scream:  ['바로 그 순간, 갑자기 날카롭고 소름끼치는 비명소리가 들려왔다.', '엘리자베트가 들어간 바로 그 방에서 나는 소리였다.'],
   bride:   ['그녀는 거기 그렇게 있었다.', '소름 끼치는 악마의 손자국이 목덜미에 남아 있었고, 입술에서 나오던 숨결도 이미 그친 지 오래였다.'],
@@ -42,7 +39,7 @@ const DEATH_Q = {
 const WOMAN = ['...kkkk...', '..kbbbbk..', '.kbbwwbbk.', '.kbwkwkbk.', '.kbwwwwbk.', '..kbwwbk..', '..krrrrk..', '.krrrrrrk.', '.wrrrrrrw.',
   '..rrrrrr..', '..rrrrrr..', '.krrrrrrk.', '.rrrrrrrr.', 'krrrrrrrrk', 'krrrrrrrrk', '.kkk..kkk.'];
 const dressed = (map, c) => map.map(r => r.replace(/r/g, c));
-const JUSTINE = dressed(WOMAN, 'n'), ELIZABETH = dressed(WOMAN, 'w');
+const ELIZABETH = dressed(WOMAN, 'w');
 const CLERVAL = ['...kkkk...', '..kbbbbk..', '..kbbbbk..', '..kwwwbk..', '..kkwkwk..', '..kwwwwk..', '...kwwk...', '..kgwwgk..', '.kggwwggk.',
   '.kggwwggk.', 'kwggwwggwk', '.kggggggk.', '..gggggg..', '..nn..nn..', '..nn..nn..', '..kk..kk..'];
 const MAGISTRATE = [['...kkkk...', '..kwwwwk..', '..kwwwwk..', '..kwkwkk..', '..kwwwwk..', '...kwwk...', '..kCwwCk..', '.kCCCCCCk.', '.wCCCCCCw.',
@@ -63,41 +60,6 @@ function diamond(x, y) { const b = Math.round(Math.abs(Math.sin(t / 10)) * -4);
 
 // ───────── 장면 ─────────
 const DEATHS = {
-  // 유스틴: 아무것도 할 수 없음. 감방을 나서면 종이 세 번 울리고 자리가 빔
-  justine: {
-    name: '제네바 · 감옥', w: 320, fx: '',
-    things: [{ x: 170, q: 'justine', who: '유스틴' }, { x: 0, q: 'mute', who: '빅토르', auto: true }, { x: 0, q: 'hanged', who: '빅토르', auto: true }],
-    bg(g, w) {
-      stonewall(g, 0, 0, w, BG_FLOOR, '#2a2b33', '#1b1c22', '#363842', 201);
-      for (let y = 0; y < 16; y++) px(g, 0, y, w, 1, y % 5 ? '#17181e' : '#22232b');
-      px(g, 124, 40, 92, 78, '#15161c'); stonewall(g, 128, 44, 84, 74, '#20212a', '#16171d', '#2a2c36', 202);                // 감방 안
-      windowFrame(g, 160, 50, 20, 12, '#0f1014', '#33405e', '#1b1c22'); [165, 170, 175].forEach(x => px(g, x, 50, 1, 12, '#0f1014'));
-      for (let y = 64; y < BG_FLOOR; y++) for (let x = 158 - (y - 64) * 0.2; x < 182 + (y - 64) * 0.2; x++) if (BAYER[(y & 3) * 4 + (x & 3)] < 4) px(g, x, y, 1, 1, '#36405a');
-      planks(g, 184, 104, 24, 4, '#4a3a2c', '#33271e', '#5e4a38', false, 203); px(g, 186, 108, 2, 10, '#33271e'); px(g, 204, 108, 2, 10, '#33271e');
-      px(g, 44, 62, 6, 12, '#4a3a2c'); px(g, 43, 60, 8, 3, '#5c5c64'); px(g, 244, 62, 6, 12, '#4a3a2c'); px(g, 243, 60, 8, 3, '#5c5c64');   // 횃불 자루
-      px(g, 276, 50, 34, 68, '#0f1014'); for (let a = 0; a <= 20; a++) px(g, 293 + Math.cos(Math.PI * a / 20) * 17 - 1, 50 - Math.sin(Math.PI * a / 20) * 12, 3, 3, '#43454f');
-      cobbles(g, 0, BG_FLOOR, w, BG_H - BG_FLOOR, '#2b2c33', '#1c1d23', '#373942', 204);
-    },
-    mech: {
-      hint: () => !read.has('mute') ? '유스틴이 죄를 뒤집어썼습니다. 감방으로 가세요 →' : !read.has('hanged') ? '내일이면 유스틴은 처형됩니다. 감옥을 나서세요 →' : '',
-      init(m) { m.k = 0; },
-      tick(m) {
-        if (read.has('justine') && !read.has('mute')) return say('mute', '빅토르');
-        if (!read.has('mute') || read.has('hanged')) { m.lock = false; if (!read.has('mute')) me.x = Math.min(me.x, 226); return; }
-        if (me.x < 232 && !m.k) return;
-        m.lock = true; m.k++;
-        if (m.k === 150) say('hanged', '빅토르');
-      },
-      draw(m) {
-        flame(46, 57); flame(246, 57);
-        if (m.k < 130) npc(JUSTINE, 172, -1); else R(ctx, 176, 115, 10, 3, '#8b7b63');                                     // 빈자리에 남은 숄
-        for (let x = 126; x < 216; x += 8) R(ctx, x, 42, 2, 76, '#5c5e6a'); R(ctx, 124, 58, 92, 2, '#4a4c56');
-        if (!m.k) npc(ELIZABETH, 112, 1);
-        if (m.k && m.k < 150) shade(Math.max(0, 0.75 - (m.k % 45) / 50));                                                  // 종 세 번
-      },
-    },
-  },
-
   // 클레르발: 판사를 따라가 천을 걷으면 사람들이 꿈처럼 사라지고 열병
   clerval: {
     name: '아일랜드 · 여관', w: 320, fx: 'rain', rainIn: [[64, 38, 28, 30], [150, 38, 28, 30]],
@@ -299,7 +261,7 @@ const DEATHS = {
     },
   },
 
-  // 괴물의 길: 윌리엄. 죽음은 보여 주지 않고 화면이 꺼졌다 켜짐. 남는 건 초상화뿐 (유스틴이 죄를 쓰게 되는 그 초상화)
+  // 괴물의 길: 윌리엄. 죽음은 보여 주지 않고 화면이 꺼졌다 켜짐. 남는 건 초상화뿐
   william: {
     name: '제네바 근교 · 들판', w: 340, fx: '',
     things: [{ x: 0, q: 'child', who: '괴물', auto: true }, { x: 0, q: 'name', who: '윌리엄', auto: true }, { x: 0, q: 'claim', who: '괴물', auto: true }, { x: 0, q: 'boydead', who: '괴물', auto: true },
