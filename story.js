@@ -1,4 +1,4 @@
-// 죽음들. 빅토르의 길: 누명 · 클레르발 · 엘리자베트 · 묘지 · 빅토르. 두 길 모두의 끝: 괴물의 장작더미. (index.html보다 먼저 불러옴. 안쪽 함수는 게임이 돌 때 index.html 것을 씀)
+// 죽음들. 빅토르의 길: 클레르발 · 엘리자베트 · 묘지 · 빅토르. 두 길 모두의 끝: 괴물의 장작더미. (index.html보다 먼저 불러옴. 안쪽 함수는 게임이 돌 때 index.html 것을 씀)
 // 원문: 김선형 옮김. 추출 오타만 고침 (윌턴→월턴, 했으니→했으나)
 const DEATH_Q = {
   born:    ['이상한 감정들이 복합적으로 나를 사로잡았고, 나는 동시에 보고 느끼고 듣고 냄새를 맡았다.', '나는 걸었고, 아래로 내려갔던 것 같다.'],
@@ -13,10 +13,6 @@ const DEATH_Q = {
   ask:     ['“나를 위해 여자를 만들어달라. 내 존재에 필요한 공감을 함께 나누며 살아갈 수 있도록.”'],
   seen:    ['그때 문득 고개를 든 나는 달빛에 비친 악마가 창틀에 서 있는 모습을 보았다.'],
   floe:    ['그리고 지진처럼 엄청난 충격과 함께 빙하가 쩍 쪼개져 어마어마한 굉음을 내며 갈라졌다.'],
-  dump:    ['잔해를 바구니에 담고, 엄청난 양의 돌멩이를 함께 넣어서 그날 밤 당장 바다에 던져버려야겠다고 결심했다.', '한순간 휘영청 밝은 달이 돌연 짙은 구름에 가렸는데, 나는 바로 그 찰나의 어둠을 틈타 바구니를 바다에 던져버렸다.'],
-  drift:   ['잔잔한 물소리가 나를 부드럽게 어르는 듯하여 머지않아 깊은 잠에 빠져들었다.', '깨어났을 때는 해가 벌써 꽤 높이 떠 있었다.'],
-  accuse:  ['“선생은 어젯밤 여기서 살해된 신사의 죽음에 대해 진술해야 하오.”'],
-  witness: ['한 남자가 탄 거룻배를 똑똑히 보았다고 맹세했다.', '그리고 별빛에 비친 모습으로 봤을 때 내가 방금 타고 상륙한 바로 그 거룻배가 틀림없다는 것이었다.'],
   clerval: ['생명이 없는 앙리 클레르발의 시신이 내 앞에 축 늘어져 있는 모습을 보는 순간, 재판도, 동석한 치안판사와 증인들의 존재도 뇌리에서 꿈처럼 사라져버리고 말았다.',
             '“내가 만든 살인 기계가 자네마저, 사랑하는 앙리, 자네 목숨마저 앗아가버렸단 말인가?”'],
   fever:   ['두 달 동안 사경을 헤매며 누워 있었다.', '어떤 때는 괴물의 손가락이 목덜미를 벌써 그러쥐고 있다는 느낌이 들어, 번뇌와 고통에 큰 소리로 비명을 지르기도 했다.'],
@@ -64,48 +60,10 @@ function diamond(x, y) { const b = Math.round(Math.abs(Math.sin(t / 10)) * -4);
 
 // ───────── 장면 ─────────
 const DEATHS = {
-  // 누명: 찢은 잔해를 밤바다에 버리고 잠듦 → 아일랜드로 떠내려가 그대로 살인범으로 몰림
-  boat: {
-    name: '오크니 앞바다 · 거룻배', w: 460, fx: '', max: 356,
-    things: [{ x: 150, q: 'dump', who: '빅토르' }, { x: 0, q: 'drift', who: '빅토르', auto: true }, { x: 0, q: 'accuse', who: '아일랜드 사람', auto: true }],
-    far(g, w) { sky(g, w, 0, 96, ['#080b14', '#0e1422', '#172236', '#22304a']); stars(g, w, 64, 46, 271); },
-    bg(g, w) {
-      waves(g, 0, 94, w, BG_H - 94, '#142030', '#2a3f5a', 272); for (let x = 0; x < w; x += 4) if ((x * 7) % 13 < 5) px(g, x, 94, 2, 1, '#4a6080');
-      for (let x = 340; x < w; x++) { const h = 10 + (x - 340) * 0.12 + Math.sin(x * 0.11) * 3; px(g, x, 94 - h, 1, h, '#26302c'); }                                                  // 아일랜드 해안 마을
-      [[392, 16], [414, 20], [438, 18]].forEach(([x, h]) => { px(g, x, 94 - h - 8, 18, h, '#8a8676'); for (let i = 0; i < 9; i++) px(g, x - 2 + i, 94 - h - 8 - i, 22 - i * 2, 1, '#4a3a30'); px(g, x + 6, 94 - h - 2, 4, 5, '#2a2420'); });
-      px(g, 372, 46, 6, 34, '#8a8676'); for (let i = 0; i < 12; i++) px(g, 372 + i * 0.25, 46 - i, 6 - i * 0.5, 1, '#4a3a30');
-      planks(g, 384, 112, 76, 6, '#5a4636', '#3a2d22', '#6e5844', false, 273); for (let x = 388; x < w; x += 16) px(g, x, 118, 4, 14, '#3a2d22');                                  // 부두
-    },
-    mech: {
-      hint: () => !read.has('dump') ? '찢어 버린 잔해를 아무도 모르게 바다에 버리세요 →' : '',
-      init(m) { m.k = 0; m.hideMe = true; m.speed = 0.75; m.dark = 0; },
-      tick(m) {
-        if (!read.has('dump')) { me.x = Math.min(me.x, 170); return; }
-        m.lock = true; m.k++;
-        m.dark = m.k < 60 ? m.k / 60 : m.k < 80 ? 1 : Math.max(0, 1 - (m.k - 80) / 50);
-        if (m.k === 62) { me.x = 236; say('drift', '빅토르'); }                                                             // 잠든 사이 떠내려감
-        if (m.k > 90 && me.x < 350) me.x += 0.9 * PACE;
-        if (me.x >= 350 && !read.has('accuse')) say('accuse', '아일랜드 사람', () => enter(scene + 1));
-      },
-      draw(m) {
-        const day = m.k > 62, b = Math.round(Math.sin(t / 22) * 1.5), x = me.x - 10, y = 112 + b;
-        if (day) { ctx.fillStyle = 'rgba(150,180,205,.38)'; ctx.fillRect(Math.round(cam) - 1, 0, W + 2, HH); }
-        else { const mx = cam + 190; for (let dy = -9; dy <= 9; dy++) { const r = Math.round(Math.sqrt(81 - dy * dy)); R(ctx, mx - r, 34 + dy, r * 2, 1, '#e8dca0'); } }
-        if (m.k && !day) for (let i = 0; i < 5; i++) R(ctx, cam + 168 + i * 9, 26 + (i % 2) * 6, 18, 11, '#2c3850');                                                                  // 달을 가린 구름
-        if (m.k && m.k < 60) { lying(VICTOR[0], x + 8, y + 2); for (let i = 0; i < 4; i++) R(ctx, x + 44 + i * 3, 112 - ((m.k + i * 9) % 18), 2, 2, '#8aa0c0'); }
-        else npc(VICTOR[0], x + 11, 1, 1, y + 2);
-        for (let i = 0; i < 7; i++) R(ctx, x + i, y + i, 34 - i * 2, 1, i ? '#5a4030' : '#8a6a4c'); if (!m.k) { R(ctx, x + 23, y - 7, 9, 7, '#8a7248'); R(ctx, x + 24, y - 9, 6, 3, '#76866f'); }
-        if (!(m.k && m.k < 60)) { const o = Math.sin(t / 10) * 4; R(ctx, x + 12 + o, y + 2, 12, 1, '#8a6a4c'); R(ctx, x + 22 + o, y + 4, 5, 2, '#8a6a4c'); }
-        if (day) { npc(VILLAGER[0], 396, -1, 1, 112); npc(FELIX[0], 410, -1, 1, 112); npc(VILLAGER[1], 424, -1, 1, 112); }
-        shade(m.dark);
-      },
-    },
-  },
-
   // 클레르발: 판사를 따라가 천을 걷으면 사람들이 꿈처럼 사라지고 열병
   clerval: {
     name: '아일랜드 · 여관', w: 320, fx: 'rain', rainIn: [[64, 38, 28, 30], [150, 38, 28, 30]],
-    things: [{ x: 0, q: 'witness', who: '빅토르', auto: true }, { x: 240, q: 'clerval', who: '빅토르' }, { x: 0, q: 'fever', who: '빅토르', auto: true }],
+    things: [{ x: 240, q: 'clerval', who: '빅토르' }, { x: 0, q: 'fever', who: '빅토르', auto: true }],
     bg(g, w) {
       px(g, 0, 0, w, BG_FLOOR, '#2b2a24'); speck(g, 0, 0, w, BG_FLOOR, '#35342c', 500, 211);
       for (let x = 0; x < w; x += 52) { px(g, x, 0, 5, BG_FLOOR, '#3a2d22'); px(g, x, 0, 1, BG_FLOOR, '#4e3e30'); } px(g, 0, 18, w, 5, '#3a2d22'); px(g, 0, 18, w, 1, '#4e3e30');
@@ -117,10 +75,9 @@ const DEATHS = {
       planks(g, 0, BG_FLOOR, w, BG_H - BG_FLOOR, '#30281f', '#221b14', '#3d3328', false, 212);
     },
     mech: {
-      hint: m => !read.has('clerval') ? (m.kx < 176 ? '당신이 범인으로 몰렸습니다. 치안판사를 따라가 시신을 확인하세요 →' : '관으로 다가가 천을 걷으세요') : '',
-      init(m) { m.kx = 62; m.k = 0; m.w = 0; },
+      hint: m => !read.has('clerval') ? (m.kx < 176 ? '배를 타고 떠돌다 아일랜드에 닿았는데, 살인범으로 몰렸습니다. 치안판사를 따라가 시신을 확인하세요 →' : '관으로 다가가 천을 걷으세요') : '',
+      init(m) { m.kx = 62; m.k = 0; },
       tick(m) {
-        if (!read.has('witness')) { if (++m.w > 25) say('witness', '빅토르'); return; }
         if (!read.has('clerval')) { m.move = m.kx < 180 && me.x > m.kx - 60; if (m.move) m.kx += 0.85 * PACE; return; }
         if (read.has('fever')) { m.lock = false; return; }
         m.lock = true; if (++m.k === 80) say('fever', '빅토르');
