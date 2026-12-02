@@ -287,6 +287,7 @@ let farCache = null;
 
 // ───────── 장면마다 줄거리 움직임: init(상태) · tick(상태) · draw(상태) · done(상태) ─────────
 let M = {}, failT = 0, failMsg = '';
+const PACE = 1.5;                                       // 걷기 속도 배율. 쫓고 쫓기는 상대도 같이 곱해서 난이도는 그대로
 const TOUCH = matchMedia('(pointer: coarse)').matches;
 const K = s => TOUCH ? s.replace(/←→/g, '◀ ▶').replace(/→/g, '▶').replace(/스페이스/g, '●') : s;
 let landing = true, howto = false;                      // 첫 화면 → (게임 시작하기) → 조작법 한 장 → 시점 고르기
@@ -380,7 +381,7 @@ CREATURE[4].mech = {
   init(m) { m.vx = 250; },
   tick(m) {
     if (!read.has('ice') || read.has('peak')) return;
-    if (m.vx < 330) m.vx += 0.5;
+    if (m.vx < 330) m.vx += 0.5 * PACE;
     if (dist(me.x, m.vx) < 16) say('peak', '괴물');
   },
   draw(m) { if (read.has('ice')) npc(VICTOR[m.vx < 330 && !read.has('peak') ? walk() : 0], m.vx, read.has('peak') ? -1 : 1); },
@@ -390,7 +391,7 @@ CREATURE[5].mech = {
   init(m) { m.sx = -90; },
   tick(m) {
     if (!read.has('ship')) return;
-    m.sx += 0.78; if (m.sx + 30 >= me.x) fail('붙잡혔다');
+    m.sx += 0.78 * PACE; if (m.sx + 30 >= me.x) fail('붙잡혔다');
   },
   draw(m) { if (read.has('ship') && m.sx > -70) sled(m.sx, VICTOR[0]); },
 };
@@ -404,7 +405,7 @@ VROUTE[0].mech = {
     if (!read.has('bed')) { if (!m.said) { m.said = 1; say('bed', '빅토르'); } return; }   // 들어오자마자 커튼이 들쳐짐
     if (!m.cx) { m.cx = 96; m.wait = 45; }                 // 침대 커튼 자리에서 나와 (잠깐 멈칫) 쫓아옴
     if (m.wait > 0) { m.wait--; return; }
-    m.cx += 0.7; if (dist(m.cx, me.x) < 10) return fail('붙잡혔다');
+    m.cx += 0.7 * PACE; if (dist(m.cx, me.x) < 10) return fail('붙잡혔다');
     if (me.x > 262 && !read.has('yard')) say('yard', '빅토르', () => { m.gone = 1; });
   },
   draw(m) { if (m.cx && !m.gone) npc(ME[walk()], m.cx, 1); },
@@ -454,7 +455,7 @@ VROUTE[4].mech = {                                       // 북극: 썰매로 �
     if (!read.has('crack')) {
       m.ride = 1; m.speed = 1.05;
       if (!m.cx) m.cx = me.x + 110;
-      m.cx += 0.78 + 0.18 * Math.sin(t / 45);
+      m.cx += (0.78 + 0.18 * Math.sin(t / 45)) * PACE;
       const gap = m.cx - me.x;
       if (gap > 230) return fail('놓쳤다');
       if (gap < 30) { m.crackX = me.x + 20; say('crack', '빅토르'); }
@@ -648,7 +649,7 @@ function update() {
   if (title) title--;
   if (failT) { if (--failT === 0) enter(scene); return; }
   if (ending === 1) {                                    // 괴물이 뗏목으로 걸어감
-    me.dir = 1; if (me.x < 306) { me.x += 0.6; me.step++; } else ending = 2;
+    me.dir = 1; if (me.x < 306) { me.x += 0.6 * PACE; me.step += PACE; } else ending = 2;
   } else if (ending === 2) {                             // 어둠 속으로
     raftX += 0.35; me.x = 306 + raftX;
     if (raftX > 120 && !box) { openBox(Q.end, '월턴', startCredits); }
@@ -656,7 +657,7 @@ function update() {
     raftX += 1; if (raftX > 140 && !box) openBox(Q.vend, '월턴', startCredits);
   } else if (!box) {
     const v = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
-    if (v && !M.lock) { me.dir = v; me.x += v * (M.speed || 0.9); me.step++; }
+    if (v && !M.lock) { me.dir = v; me.x += v * (M.speed || 0.9) * PACE; me.step += PACE; }
     s.mech && s.mech.tick(M);
     if (failT || box) return;
     const done = s.things.every(th => read.has(th.q)) && (!s.mech || !s.mech.done || s.mech.done(M)), max = s.last ? (route === 'creature' ? 290 : 520) : (done ? s.w : s.w - 18);
@@ -665,7 +666,7 @@ function update() {
   }
   people.forEach(p => {                                  // 다가가면 비명 지르며 달아남
     if (!p.run && Math.abs(p.x - me.x) < 46) p.run = me.x < p.x ? 1 : -1;
-    if (p.run) { p.x += p.run * 1.6; if (p.x < -20 || p.x > s.w + 20) p.gone = true; }
+    if (p.run) { p.x += p.run * 1.6 * PACE; if (p.x < -20 || p.x > s.w + 20) p.gone = true; }
   });
   const target = Math.max(0, Math.min(s.w - W, me.x - W / 2 + (ending === 2 ? 30 : 0)));
   cam += (target - cam) * 0.12;
@@ -792,7 +793,17 @@ function hintTick() {                                    // 지금 할 일 한 �
   hintEl.classList.toggle('on', !!h && !box);
   hintEl.classList.toggle('low', ending === 5);       // 크레딧 안내만 아래
 }
-(function loop() { update(); draw(); typeTick(); hintTick(); logoTick(); creditsTick(); requestAnimationFrame(loop); })();
+// 게임 시간은 늘 초당 60번. 폰 절전 모드(30Hz)나 120Hz 화면에서도 같은 속도
+const TICK = 1000 / 60; let lastT = performance.now(), owed = TICK;
+(function loop(now) {
+  let dt = Math.min(100, Math.max(0, now - lastT)); lastT = now;
+  if (Math.abs(dt - TICK) < 2) dt = TICK;                // 60Hz 화면은 한 프레임에 꼭 한 번 (덜컹거림 방지)
+  owed += dt;
+  const n = Math.floor(owed / TICK + 0.01); owed = Math.max(0, owed - n * TICK);
+  for (let i = 0; i < n; i++) { update(); typeTick(); creditsTick(); }
+  if (n) { draw(); hintTick(); logoTick(); }
+  requestAnimationFrame(loop);
+})(lastT);
 // 확인용: ?scene=3
 const front = document.getElementById('front'), flow = document.getElementById('flow');
 { const N = window.NOVEL || '', i = N.indexOf('제1권편지 1'); flow.textContent = N.slice(i < 0 ? 0 : i).replace('제1권편지 1', '제1권 · 편지 1 — '); }
