@@ -1,6 +1,18 @@
 // 죽음들. 빅토르의 길: 유스틴 · 클레르발 · 엘리자베트 · 묘지 · 빅토르. 두 길 모두의 끝: 괴물의 장작더미. (index.html보다 먼저 불러옴. 안쪽 함수는 게임이 돌 때 index.html 것을 씀)
 // 원문: 김선형 옮김. 추출 오타만 고침 (스스러→스스로, 윌턴→월턴, 했으니→했으나)
 const DEATH_Q = {
+  born:    ['이상한 감정들이 복합적으로 나를 사로잡았고, 나는 동시에 보고 느끼고 듣고 냄새를 맡았다.', '나는 걸었고, 아래로 내려갔던 것 같다.'],
+  plea:    ['‘지금이 바로 그때입니다! 저를 구해주세요, 보호해주세요! 제가 찾는 친구들은 바로 선생님과 가족분들입니다!’', '‘하느님 맙소사!’ 노인이 외쳤다. ‘대체 누구십니까?’'],
+  beaten:  ['분노에 넋을 잃은 그는 나를 덮쳐 땅에 쓰러뜨리고, 지팡이로 나를 심하게 내리쳤다.', '그러나 내 심장이 쓰디쓴 슬픔에 젖어 있었기에 참았다.'],
+  curse:   ['저주받을, 저주받을 창조자! 어째서 나는 살았던 것인가?'],
+  child:   ['이 어린 생물은 편견이 없고, 기형에 대한 공포심을 가질 만큼 오래 살지도 않았다.'],
+  name:    ['‘이 끔찍하게 못생긴 괴물! 날 놔줘. 우리 아빠는 평의원이셔. 프랑켄슈타인 의원님이란 말이야.’'],
+  claim:   ['‘프랑켄슈타인! 그렇다면 너는 숙적의 가문이구나.’'],
+  boydead: ['나는 아이 입을 막으려고 목덜미를 잡았는데, 잠시 후 그애는 죽어서 내 발치에 누워 있었다.'],
+  locket:  ['꼼짝도 않고 아이만 바라보고 있던 나는 아이의 가슴에서 뭔가 빛나는 걸 발견했다.', '세상에서 가장 어여쁜 여인의 초상이었다.'],
+  ask:     ['“나를 위해 여자를 만들어달라. 내 존재에 필요한 공감을 함께 나누며 살아갈 수 있도록.”'],
+  seen:    ['그때 문득 고개를 든 나는 달빛에 비친 악마가 창틀에 서 있는 모습을 보았다.'],
+  floe:    ['그리고 지진처럼 엄청난 충격과 함께 빙하가 쩍 쪼개져 어마어마한 굉음을 내며 갈라졌다.'],
   justine: ['“도련님, 이렇게 저를 찾아주시다니 정말 친절하시군요. 제가 유죄라고 믿지는 않으셨으면 좋겠어요.”'],
   mute:    ['나는 대답할 수가 없었다.', '하지만 진짜 살인자인 나는 가슴에 살아있는 불사영생의 벌레를 안고 있었다.'],
   hanged:  ['유스틴은 죽었다.', '그녀는 영면에 들었고, 나는 살아 있었다.'],
@@ -37,6 +49,9 @@ const MAGISTRATE = [['...kkkk...', '..kwwwwk..', '..kwwwwk..', '..kwkwkk..', '..
   '..CCCCCC..', '..CCCCCC..', '..CCCCCC..', '..pp..pp..', '..pp..pp..', '..kk..kk..'],
   ['...kkkk...', '..kwwwwk..', '..kwwwwk..', '..kwkwkk..', '..kwwwwk..', '...kwwk...', '..kCwwCk..', '.kCCCCCCk.', '.wCCCCCCw.',
   '..CCCCCC..', '..CCCCCC..', '..CCCCCC..', '...pppp...', '..pp..pp..', '.kk....kk.']];
+
+const OLDMAN = ['...kkkk...', '..kwwwwk..', '.kwwwwwwk.', '.kwkwwkwk.', '..kwwwwk..', '..kwwwwk..', '..kwwwwk..', '.kgwwwwgk.', '.kggwwggk.', '.wggggggw.', '..gggggg..', '..nnnnnn..', '..nn..nn..'];
+const BOY = ['..kkkk..', '.kbbbbk.', '.kbwwwk.', '.kwkwkk.', '.kwwwwk.', '..krrk..', '.krrrrk.', '.wrrrrw.', '..pppp..', '..p..p..', '..k..k..'];
 
 function lying(map, x, y) {                              // 누운 몸: 머리가 왼쪽, (x, y) = 왼쪽 아래
   const c = sprite(map); ctx.save(); ctx.translate(x, y); ctx.rotate(-Math.PI / 2); ctx.drawImage(c, 0, 0); ctx.restore();
@@ -235,7 +250,7 @@ const DEATHS = {
         if (m.k === 70) say('close', '월턴');
         if (m.k === 170) m.in = 1;
         if (m.k > 170 && m.mx > 160) m.mx -= 0.9 * PACE;
-        if (m.k === 270) say('corpse', '월턴', () => say('vend', '월턴', () => say('maker', '괴물')));
+        if (m.k === 270) say('corpse', '월턴', () => say('vend', '월턴', () => say('maker', '괴물', () => say('raft', '괴물'))));
         if (m.k > 285) m.out = Math.min(1, (m.k - 285) / 40);                                                              // 창밖으로 뛰어내림
         if (m.k === 340) say('leap', '월턴', () => enter(scene + 1));
       },
@@ -247,6 +262,98 @@ const DEATHS = {
         else if (m.k > 250) npc(VICTOR_FRIEND, 40, 1);                                                                     // 소리를 듣고 돌아온 월턴
         if (out) shade(0.35, '8,12,26');
         if (m.in && !(m.out >= 1)) { const o = m.out || 0; npc(ME[m.mx > 160 || o ? walk() : 0], m.mx + o * 80, o ? 1 : -1, 1 - o * o, FLOOR - Math.sin(o * Math.PI / 2) * 40); }
+      },
+    },
+  },
+
+  // 괴물의 길: 눈먼 노인에게 매달리지만 펠릭스에게 맞고 쫓겨남
+  reject: {
+    name: '드 라세의 오두막 · 안', w: 300, fx: '',
+    things: [{ x: 186, q: 'plea', who: '괴물' }, { x: 0, q: 'beaten', who: '괴물', auto: true }, { x: 0, q: 'curse', who: '괴물', auto: true }],
+    bg(g, w) {
+      planks(g, 0, 0, w, BG_FLOOR, '#43342a', '#2e231b', '#564436', true, 251); px(g, 0, 14, w, 5, '#2c2118'); [0, 90, 240].forEach(x => px(g, x, 0, 5, BG_FLOOR, '#2c2118'));
+      planks(g, 10, 54, 26, 64, '#33271e', '#221a13', '#43342a', true, 252); px(g, 31, 86, 2, 3, '#b8a070'); windowFrame(g, 54, 46, 24, 24, '#1c140e', '#7a8a9a', '#5a4636');
+      stonewall(g, 204, 40, 34, 78, '#5a5650', '#403c38', '#6e6a62', 253); px(g, 210, 88, 22, 30, '#15100c'); px(g, 200, 84, 42, 4, '#4a3a2c'); px(g, 212, 112, 18, 5, '#3a2d22');            // 벽난로
+      px(g, 106, 98, 40, 4, '#6a5038'); px(g, 109, 102, 3, 16, '#4a3626'); px(g, 140, 102, 3, 16, '#4a3626'); px(g, 114, 94, 8, 4, '#b5a88a'); px(g, 130, 92, 5, 6, '#8a6a4a');
+      planks(g, 262, 54, 26, 64, '#33271e', '#221a13', '#43342a', true, 254); planks(g, 0, BG_FLOOR, w, BG_H - BG_FLOOR, '#3d3024', '#2a2018', '#4e3e30', false, 255);
+    },
+    mech: {
+      hint: () => !read.has('plea') ? '식구들이 나가고 눈먼 노인만 있습니다. 노인에게 말을 거세요 →' : read.has('beaten') && !read.has('curse') ? '맞서지 말고 달아나세요 →' : '',
+      init(m) { m.fx = -14; m.k = 0; m.hit = 0; },
+      tick(m) {
+        if (!read.has('plea')) { me.x = Math.min(me.x, 190); return; }
+        if (m.hit) m.hit--;
+        if (!read.has('beaten')) {
+          m.lock = true;
+          if (me.x - m.fx > 14) m.fx += 2 * PACE; else if (++m.k % 26 === 1) { m.hit = 10; me.x += 4; if (m.k > 60) say('beaten', '괴물'); }
+          return;
+        }
+        m.lock = false; m.stun = 0;
+        if (me.x > 246 && !read.has('curse')) say('curse', '괴물');
+      },
+      draw(m) {
+        R(ctx, 214, 106, 14, 8, '#b5533d'); R(ctx, 217, 101 + (t >> 3) % 3, 8, 11, '#f2a541'); R(ctx, 219, 106, 3, 6, '#ffe08a');
+        R(ctx, 186, 108, 14, 10, '#4a3626'); npc(OLDMAN, 188, -1, 1, 112);
+        if (read.has('plea')) { const d = me.x >= m.fx ? 1 : -1; npc(FELIX[me.x - m.fx > 14 && !read.has('beaten') ? walk() : 0], m.fx, d); R(ctx, m.fx + (d > 0 ? 9 : -4), m.hit > 4 ? 94 : 88, 2, 16, '#8b6a44'); if (m.hit > 5) shade(0.25, '181,83,61'); }
+      },
+    },
+  },
+
+  // 괴물의 길: 윌리엄. 죽음은 보여 주지 않고 화면이 꺼졌다 켜짐. 남는 건 초상화뿐 (유스틴이 죄를 쓰게 되는 그 초상화)
+  william: {
+    name: '제네바 근교 · 들판', w: 340, fx: '',
+    things: [{ x: 0, q: 'child', who: '괴물', auto: true }, { x: 0, q: 'name', who: '윌리엄', auto: true }, { x: 0, q: 'claim', who: '괴물', auto: true }, { x: 0, q: 'boydead', who: '괴물', auto: true },
+      { x: 206, q: 'locket', who: '괴물', when: () => read.has('boydead') }],
+    far(g, w) { sky(g, w, 0, 92, ['#2a2c48', '#5a4460', '#a8605a', '#e0a060']); range(g, w, 98, 40, 0.8, '#3a3450', '#2c2842'); },
+    bg(g, w) {
+      px(g, 0, 98, w, 20, '#2e3a2c'); for (let x = 0; x < w; x += 5) px(g, x, 97 - (x * 7) % 3, 5, 3, '#2e3a2c');
+      [[34, 24], [276, 28]].forEach(([x, s], i) => { px(g, x, 58, 6, 60, '#2a1f18'); leafTree(g, x + 3, 106, s, '#2a1f18', ['#1a2a1e', '#243828', '#3a4a30'], 261 + i); });
+      px(g, 0, BG_FLOOR, w, BG_H - BG_FLOOR, '#26301f'); speck(g, 0, BG_FLOOR, w, 26, '#34402a', w * 2, 263); grass(g, 0, BG_FLOOR + 1, w, '#3a4a2c', '#566a3c', 264);
+    },
+    mech: {
+      hint: () => '',
+      init(m) { m.bx = 360; m.k = 0; },
+      tick(m) {
+        if (read.has('boydead')) { m.lock = false; m.k++; return; }
+        if (me.x < 96 && !m.on) return;
+        m.on = 1; m.lock = true;
+        if (m.bx - me.x > 40) { m.bx -= 1.4 * PACE; return; }
+        m.k++;
+        if (m.k === 15) say('child', '괴물');
+        if (m.k === 50) say('name', '윌리엄', () => say('claim', '괴물'));
+        if (m.k === 110) say('boydead', '괴물', () => { m.k = 0; me.x = 180; me.dir = 1; });
+      },
+      draw(m) {
+        if (!read.has('boydead')) { if (m.on) { npc(BOY, m.bx, m.k > 25 ? 1 : -1); if (m.k > 25) bang(m.bx + 2, FLOOR - 16); } if (m.k > 52) shade(Math.min(1, (m.k - 52) / 45)); }
+        else {
+          if (!read.has('locket')) { R(ctx, 204, 117, 5, 4, '#f1d54a'); if ((t >> 3) % 4 === 0) R(ctx, 206, 114, 1, 2, '#fff8c8'); }
+          shade(Math.max(0.45, 1 - m.k / 60), '10,12,28');                                                                // 해가 짐
+        }
+      },
+    },
+  },
+
+  // 괴물의 길: 월턴의 선실. 이미 죽은 창조자 앞에 섬
+  wake: {
+    name: '북극 · 월턴의 선실', w: 300, fx: '', max: 280,
+    things: [{ x: 168, q: 'vend', who: '월턴' }, { x: 0, q: 'maker', who: '괴물', auto: true }, { x: 0, q: 'raft', who: '괴물', auto: true }, { x: 0, q: 'leap', who: '월턴', auto: true }],
+    bg: (g, w) => DEATHS.cabin.bg(g, w),
+    mech: {
+      hint: () => !read.has('vend') ? '당신을 만든 사람이 숨을 거두었습니다. 시신 앞으로 가세요 ←' : '',
+      done: () => false,
+      init(m) { m.k = 0; me.x = 240; me.dir = -1; },
+      tick(m) {
+        if (!read.has('vend')) return;
+        m.lock = true; m.k++;
+        if (m.k === 30) say('maker', '괴물', () => say('raft', '괴물'));
+        if (m.k > 45) { m.hideMe = true; m.out = Math.min(1, (m.k - 45) / 40); }
+        if (m.k === 100) say('leap', '월턴', () => enter(scene + 1));
+      },
+      draw(m) {
+        lying(VICTOR[0], 148, 97); R(ctx, 160, 90, 38, 6, '#8a8676'); R(ctx, 160, 90, 38, 1, '#a8a492');
+        if (read.has('vend') || me.x < 200) npc(VICTOR_FRIEND, 60, 1);
+        shade(0.35, '8,12,26');
+        if (m.out && m.out < 1) npc(ME[walk()], me.x + m.out * (240 - me.x), 1, 1 - m.out * m.out, FLOOR - Math.sin(m.out * Math.PI / 2) * 40);
       },
     },
   },
