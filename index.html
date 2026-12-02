@@ -38,7 +38,8 @@
     background: #0b0a0de6; border: 3px solid #f1d54a; color: #f1d54a; font-size: var(--fs); line-height: 1.45; text-align: center; display: none; }
   #hint.on { display: block; }
   #hint.low { top: auto; bottom: 4%; position: fixed; border: 0; color: #ece6d6; font-size: calc(var(--fs) * .8); }
-  #credits { position: fixed; inset: 0; z-index: 5; background: #0b0a0d; overflow: hidden; display: none; }
+  #credits { position: fixed; inset: 0; z-index: 25; background: #0b0a0d; overflow: hidden; display: none; cursor: pointer; }
+  #skip { position: fixed; right: 16px; bottom: max(20px, env(safe-area-inset-bottom)); z-index: 26; font: 15px var(--batang); color: #0b0a0d; background: #f1d54a; border: 0; padding: 10px 16px; cursor: pointer; }
   #credits.on { display: block; }
   #roll { position: absolute; left: 50%; top: 0; width: min(560px, 86vw); transform: translateX(-50%); will-change: transform;
     font-size: calc(var(--fs) * .78); line-height: 1.75; text-align: left; word-break: keep-all; color: #ece6d6; }
@@ -100,7 +101,7 @@
 <img id="cover" src="title.png" alt="프랑켄슈타인">
 <button id="start">게임 시작하기</button>
 </div>
-<div id="credits"><div id="roll"></div></div>
+<div id="credits"><div id="roll"></div><button id="skip">건너뛰기 ▶▶</button></div>
 <div class="pad" id="padL"><button data-k="left" aria-label="왼쪽">◀</button><button data-k="right" aria-label="오른쪽">▶</button></div>
 <div class="pad" id="padR"><button data-k="act" aria-label="읽기">●</button></div>
 </div>
@@ -590,6 +591,7 @@ function creditsTick() {
   if (rollY < -rollEl.offsetHeight) endCredits();
 }
 function endCredits() { credEl.classList.remove('on'); ending = 3; }
+credEl.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); endCredits(); });   // 크레딧 아무 데나 눌러도 건너뛰기 (폰은 버튼이 크레딧에 가려졌었음)
 
 function act() {
   if (ending === 5) { endCredits(); return; }
@@ -782,7 +784,7 @@ function logoTick() {                                    // 타이틀: 첫 화�
 }
 function hintTick() {                                    // 지금 할 일 한 줄 (상자 열렸을 땐 숨김)
   let h = '';
-  if (ending === 5) h = '→ 꾹 누르면 빨리 · 스페이스로 건너뛰기';
+  if (ending === 5) h = '';
   else if (scene >= 0 && !box && !ending) { const s = S(); h = failT ? (s.mech && s.mech.hint(M)) || '' : (s.mech && s.mech.hint(M)) || ''; }
   h = K(h);
   if (hintEl.textContent !== h) hintEl.textContent = h;
