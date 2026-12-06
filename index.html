@@ -32,6 +32,7 @@
   #logo.on { display: block; }
   #box { visibility: hidden; }                          /* 원문이 나올 때만 보임 (자리는 그대로라 화면이 안 출렁임) */
   #box.on { visibility: visible; }
+  #say { word-break: keep-all; text-wrap: pretty; }
   #box .who { font-size: .7em; color: #9a9ca4; margin-bottom: .2em; }
   body.landing #box { display: none; }
   #hint { position: absolute; z-index: 6; left: 50%; top: calc(var(--ch) * .17); transform: translateX(-50%); width: max-content; max-width: 78%; padding: .5em 1em;
@@ -106,6 +107,14 @@
 <div class="pad" id="padR"><button data-k="act" aria-label="읽기">●</button></div>
 </div>
 
+<script>
+{ const fill = CanvasRenderingContext2D.prototype.fillText;
+  CanvasRenderingContext2D.prototype.fillText = function (text, x, y, ...rest) {
+    const align = this.textAlign, w = this.measureText(text).width;
+    const left = align === 'center' ? x - w / 2 : align === 'right' || align === 'end' ? x - w : x;
+    this.textAlign = 'left'; fill.call(this, text, Math.round(left), Math.round(y), ...rest); this.textAlign = align;
+  }; }
+</script>
 <script src="novel.js"></script>
 <script src="bg.js"></script>
 <script src="story.js"></script>
@@ -153,24 +162,15 @@ const Q = {
 
 // ───────── 도트 그림: 글자 하나 = 픽셀 하나 ─────────
 const PAL = { k: '#141218', h: '#26222b', s: '#a3b19a', S: '#76866f', e: '#f1d54a', c: '#3f3a47', C: '#2a2630', p: '#34303b', b: '#4a3a2c',
-  w: '#ece6d6', r: '#b5533d', o: '#f2a541', y: '#ffe08a', g: '#5c6b4f', n: '#8b7b63' };
+  w: '#ece6d6', r: '#b5533d', o: '#f2a541', y: '#ffe08a', g: '#5c6b4f', n: '#8b7b63',
+  G: '#c4c4cc', M: '#8e8e98', D: '#4a4a54', R: '#d8343a', W: '#f4f2ee' };
 const ME = [
-  [ // 걷기 0
-  '....kkkk....', '...khhhhk...', '..khhhhhhk..', '..khsssshk..', '..kseSSesk..', '..kssssssk..', '..kSsSSsSk..',
-  '...kSSSSk...', '..kkcSScckk.', '.kcccccccck.', '.kcCcccCcck.', 'kscCcccCccsk', 'kscCcccCccsk', 'ksScCccCcSsk',
-  '.k.cCcccCck.', '...cccccck..', '...ppppppk..', '...pp..ppk..', '...pp..ppk..', '...pp...pp..', '..ppp...ppk.',
-  '..kkk...kkk.' ],
-  [ // 걷기 1
-  '....kkkk....', '...khhhhk...', '..khhhhhhk..', '..khsssshk..', '..kseSSesk..', '..kssssssk..', '..kSsSSsSk..',
-  '...kSSSSk...', '..kkcSScckk.', '.kcccccccck.', '.kcCcccCcck.', '.kcCcccCcck.', 'kscCcccCccsk', 'ksScCccCcSsk',
-  '.ksScccCck..', '...cccccck..', '...ppppppk..', '....pppp.k..', '....pppp....', '....ppp.....', '....kkpk....',
-  '....kkk.....' ],
+  ['..k.kkkk.k..', '..khkhhkhk..', '.khhhhhhhhk.', '.khhGkGGhhk.', '.khGRMMRGhk.', '.khGGGGGGhk.', '..kMGkkGMk..', '...kMMMMk...', '..kkcMMcckk.', '.kcccccccck.', '.kcCcccCcck.', 'kGcCcccCccGk', 'kGcCcccCccGk', 'kGMcCccCcMGk', '.k.cCcccCck.', '...cccccck..', '...ppppppk..', '...pp..ppk..', '...pp..ppk..', '...pp...pp..', '..ppp...ppk.', '..kkk...kkk.'],
+  ['..k.kkkk.k..', '..khkhhkhk..', '.khhhhhhhhk.', '.khhGkGGhhk.', '.khGRMMRGhk.', '.khGGGGGGhk.', '..kMGkkGMk..', '...kMMMMk...', '..kkcMMcckk.', '.kcccccccck.', '.kcCcccCcck.', '.kcCcccCcck.', 'kGcCcccCccGk', 'kGMcCccCcMGk', '.kGMcccCck..', '...cccccck..', '...ppppppk..', '....pppp.k..', '....pppp....', '....ppp.....', '....kkpk....', '....kkk.....'],
 ];
 const VICTOR = [
-  ['...kkkk...', '..khhbbk..', '..kbbbbk..', '..kwwwbk..', '..kwkwwk..', '..kwwwwk..', '...kwwk...', '..kCwwCk..', '.kCCwwCCk.',
-   '.kCCwwCCk.', 'kwCCwwCCwk', '.kCCCCCCk.', '..CCCCCC..', '..pp..pp..', '..pp..pp..', '..kk..kk..'],
-  ['...kkkk...', '..khhbbk..', '..kbbbbk..', '..kwwwbk..', '..kwkwwk..', '..kwwwwk..', '...kwwk...', '..kCwwCk..', 'wkCCwwCCkw',
-   '.kCCwwCCk.', '..CCwwCC..', '.kCCCCCCk.', '..CCCCCC..', '...pppp...', '..pp..pp..', '.kk....kk.'],
+  ['...kkkk...', '..khDhhk..', '..kDhhhk..', '..kGGGhk..', '..kGkGhk..', '..kGGGGk..', '...kGGk...', '..kCWWCk..', '.kCCWWCCk.', '.kCCWWCCk.', 'kGCCWWCCGk', '.kCCCCCCk.', '..CCCCCC..', '..pp..pp..', '..pp..pp..', '..kk..kk..'],
+  ['...kkkk...', '..khDhhk..', '..kDhhhk..', '..kGGGhk..', '..kGkGhk..', '..kGGGGk..', '...kGGk...', '..kCWWCk..', 'GkCCWWCCkG', '.kCCWWCCk.', '..CCWWCC..', '.kCCCCCCk.', '..CCCCCC..', '...pppp...', '..pp..pp..', '.kk....kk.'],
 ];
 const VILLAGER = [
   ['...kkkk...', '..kbbbbk..', '..kwwwwk..', '..kwkwkk..', '..kwwwwk..', '...kkkk...', '..krrrrk..', '.krrrrrrk.', '.wrrrrrrw.',
@@ -178,7 +178,7 @@ const VILLAGER = [
   ['...kkkk...', '..kbbbbk..', '..kwwwwk..', '..kwkwkk..', '..kwwwwk..', '...kkkk...', '..krrrrk..', 'wkrrrrrrkw', '..rrrrrr..',
    '..rrrrrr..', '..rrrrrr..', '..nnnnnn..', '...nnnn...', '..nn..nn..', '.kk....kk.'],
 ];
-const SLEEP = ME[0].map(r => r.replace(/e/g, 'S'));       // 눈 감은 몸
+const SLEEP = ME[0].map(r => r.replace(/R/g, 'D'));       // 눈 감은 몸
 const SPR = new Map();
 function sprite(map) {                                   // 글자 그림 → 캔버스 (한 번만 그림)
   if (SPR.has(map)) return SPR.get(map);
@@ -239,6 +239,8 @@ const CREATURE = [
     things: [
       { x: 140, q: 'ice', who: '빅토르' },
       { x: 320, q: 'peak', who: '괴물', auto: true },
+      { x: 0, q: 'ask', who: '괴물', auto: true }, { x: 0, q: 'south', who: '괴물', auto: true },
+      { x: 0, q: 'agree', who: '빅토르', auto: true }, { x: 0, q: 'swear', who: '괴물', auto: true },
     ] },
   { name: '북극', w: 380, fx: 'snow', last: true,
     things: [
@@ -271,6 +273,7 @@ const VROUTE = [
     ] },
   { name: '북극 · 썰매', w: 560, fx: 'snow', max: 520,
     things: [
+      { x: 0, q: 'cold', who: '빅토르', auto: true }, { x: 0, q: 'spent', who: '빅토르', auto: true },
       { x: 80, q: 'sled', who: '빅토르' },
       { x: 500, q: 'deck', who: '월턴', auto: true },
       { x: 0, q: 'crack', who: '빅토르', auto: true },
@@ -350,6 +353,7 @@ CREATURE[1].mech = {
 CREATURE[2].mech = {                                     // 오두막: 헛간(왼쪽)에서 시작. 펠릭스는 문 ↔ 장작더미를 오가다 가끔 안에 들어감
   hint: m => !(read.has('violin') && read.has('books')) ? '헛간에 숨어 지냅니다. 펠릭스의 등불 앞에 서면 들킵니다. 등을 돌렸을 때 창가로 다가가세요'
     : '펠릭스가 오두막 안에 들어갔을 때 오른쪽으로 빠져나가세요 →',
+  done: m => m.st === 'in',
   init(m) { m.fx = 215; m.d = 1; m.st = 'out'; m.k = 0; },   // 처음엔 장작더미 쪽으로 걸어가는 중(등이 괴물 쪽)
   tick(m) {
     const DOOR = 192, PILE = 290;
@@ -383,7 +387,7 @@ CREATURE[4].mech = {
   tick(m) {
     if (!read.has('ice') || read.has('peak')) return;
     if (m.vx < 330) m.vx += 0.5 * PACE;
-    if (dist(me.x, m.vx) < 16) say('peak', '괴물');
+    if (dist(me.x, m.vx) < 16) say('peak', '괴물', () => say('ask', '괴물', () => say('south', '괴물', () => say('agree', '빅토르', () => say('swear', '괴물')))));
   },
   draw(m) { if (read.has('ice')) npc(VICTOR[m.vx < 330 && !read.has('peak') ? walk() : 0], m.vx, read.has('peak') ? -1 : 1); },
 };
@@ -392,6 +396,7 @@ CREATURE[5].mech = {
   init(m) { m.sx = -90; },
   tick(m) {
     if (!read.has('ship')) return;
+    if (!m.go) { if (!keys.right) return; m.go = 1; }
     m.sx += 0.78 * PACE; if (m.sx + 30 >= me.x) fail('붙잡혔다');
   },
   draw(m) { if (read.has('ship') && m.sx > -70) sled(m.sx, VICTOR[0]); },
@@ -416,7 +421,7 @@ VROUTE[1].mech = {
   init(m) { m.seen = 0; m.pos = [258, 310, 372]; },
   tick(m) {
     if (!read.has('lake') || read.has('tree')) return;
-    if (flash && !m.was && dist(me.x, m.pos[m.seen]) < 80) { if (++m.seen >= 3) say('tree', '빅토르'); }
+    if (flash && !m.was && m.pos[m.seen] > cam + 8 && m.pos[m.seen] < cam + W - 16) { if (++m.seen >= 3) say('tree', '빅토르'); }
     m.was = flash;
   },
   draw(m) {
@@ -457,11 +462,13 @@ VROUTE[4].mech = {                                       // 북극: 썰매로 �
     : '얼음이 갈라졌습니다. 유빙을 저어 월턴의 배까지 가세요 →',
   init(m) { m.cx = 0; },
   tick(m) {
+    if (!read.has('cold') && me.x > 36) say('cold', '빅토르');
     if (!read.has('sled')) return;
     m.hideMe = 1;
     if (!read.has('crack')) {
       m.ride = 1; m.speed = 1.05;
       if (!m.cx) m.cx = me.x + 110;
+      if (!m.go) { if (!keys.right) return; m.go = 1; }
       m.cx += (0.78 + 0.18 * Math.sin(t / 45)) * PACE;
       const gap = m.cx - me.x;
       if (gap > 230) return fail('놓쳤다');
@@ -469,7 +476,8 @@ VROUTE[4].mech = {                                       // 북극: 썰매로 �
       return;
     }
     m.ride = 0; m.speed = 0.45; m.cx += 1.6;            // 갈라진 뒤: 괴물은 멀어지고, 나는 유빙 위에서 천천히
-    if (me.x > 455 && !read.has('deck')) say('paddle', '빅토르', () => say('deck', '월턴', () => enter(scene + 1)));
+    if (!read.has('spent') && me.x > Math.min(m.crackX + 70, 430)) say('spent', '빅토르');
+    if (me.x > 455 && read.has('spent') && !read.has('deck')) say('paddle', '빅토르', () => say('deck', '월턴', () => enter(scene + 1)));
   },
   draw(m) {
     if (read.has('crack')) {                             // 갈라진 바다
@@ -490,11 +498,20 @@ VROUTE[4].mech = {                                       // 북극: 썰매로 �
 // 빅토르의 길: 원문 순서대로 죽음 장면 끼우기 (story.js)
 Object.assign(Q, DEATH_Q);
 VROUTE.splice(0, VROUTE.length, VROUTE[0], VROUTE[1], VROUTE[2], VROUTE[3], DEATHS.clerval, DEATHS.elizabeth, DEATHS.cemetery, VROUTE[4], DEATHS.cabin, DEATHS.pyre);
-CREATURE.splice(0, CREATURE.length, CREATURE[0], CREATURE[1], CREATURE[3], CREATURE[2], DEATHS.reject, DEATHS.william, CREATURE[4], CREATURE[5], DEATHS.wake, DEATHS.pyre);   // 원문: 마을에서 쫓겨난 뒤 오두막에 숨음
-// 장면 사이에 흐른 시간 (원문의 날짜·계절에서 셈). 같은 날 이어지는 장면은 없음
-[[CREATURE, { 2: ['겨울'], 3: ['그날 밤'], 4: ['사계절이 지나고'], 5: ['이듬해 봄'], 6: ['석 달 뒤'], 7: ['몇 해 뒤'], 8: ['한 달 남짓 뒤'] }],
- [VROUTE, { 1: ['1년 반 뒤', '동생 윌리엄이 살해됐다는 편지가 왔다'], 2: ['석 달 뒤'], 3: ['1년 뒤'], 4: ['며칠 뒤'], 5: ['이듬해'], 6: ['몇 달 뒤'], 7: ['몇 달을 쫓은 끝에'],
-   8: ['한 달 남짓 뒤', '프랑켄슈타인의 건강도', '하루가 다르게 쇠하고 있습니다.'] }]].forEach(([r, m]) => Object.entries(m).forEach(([i, l]) => { r[i].later = l; }));
+CREATURE.splice(0, CREATURE.length, CREATURE[0], CREATURE[1], CREATURE[3], CREATURE[2], DEATHS.reject, DEATHS.william, CREATURE[4], DEATHS.betray, DEATHS.inn, CREATURE[5], DEATHS.wake, DEATHS.pyre);   // 원문: 마을에서 쫓겨난 뒤 오두막에 숨음
+// 장면 사이 검은 화면: 왜 여기에 왔는지
+[[CREATURE, { 1: ['만들어지자마자 버림받은 괴물은', '작업실을 나와 숲을 헤맸다.'], 2: ['먹을 것과 쉴 곳을 찾아', '사람 사는 마을로 내려왔다.'],
+   3: ['마을에서 돌팔매질을 당하고', '외딴 오두막 옆 헛간에 숨어 지냈다.'], 4: ['헛간에 숨어 한 가족을 지켜보며', '말과 글을 배웠다. 이제 다가갈 때다.'],
+   5: ['가족에게도 쫓겨난 괴물은', '자기를 만든 이를 찾아 제네바로 갔다.'], 6: ['빅토르를 만나 담판을 짓기 위해', '몽탕베르 빙하에서 그를 기다렸다.'],
+   7: ['빅토르는 짝을 만들어 주기로 약속했다.', '괴물은 몰래 그를 따라 오크니 섬까지 왔다.'],
+   8: ['빅토르가 엘리자베트와 결혼식을 올렸다.', '괴물은 협박대로 신혼 여관을 찾아갔다.'],
+   9: ['아내를 잃은 빅토르는 괴물을 쫓기 시작했다.', '괴물은 그를 북극까지 끌고 왔다.'], 10: ['빅토르가 배 위에서 죽었다.', '괴물은 뗏목을 타고 와 창문으로 숨어들었다.'],
+   11: ['빅토르가 죽자, 괴물은', '지구의 최북단으로 떠났다.'] }],
+ [VROUTE, { 1: ['동생 윌리엄이 살해됐다는', '편지를 받고 제네바로 돌아왔다.'], 2: ['괴로운 마음을 달래려', '몽탕베르 빙하에 올랐다.'],
+   3: ['괴물의 짝을 만들어 주기로 하고,', '외딴 오크니 섬에 작업장을 차렸다.'], 4: ['만들던 것을 바다에 버리고 오다', '바람에 밀려 아일랜드에 닿았다.'],
+   5: ['엘리자베트와 결혼식을 올리고,', '에비앙의 여관에서 첫날밤을 맞았다.'], 6: ['아내와 아버지를 잃고', '가족이 묻힌 묘지를 찾았다.'],
+   7: ['괴물을 쫓아 몇 달을 헤맨 끝에', '북극까지 왔다.'], 8: ['얼음 위에서 월턴의 배에 구조되었다.'],
+   9: ['빅토르가 죽자, 괴물은', '지구의 최북단으로 떠났다.'] }]].forEach(([r, m]) => Object.entries(m).forEach(([i, l]) => { r[i].later = l; }));
 let route = 'creature', sel = 0;
 
 // ───────── 상태 ─────────
@@ -510,7 +527,7 @@ function makeBg(s) {                                    // 장면 배경 + 바�
   return c;
 }
 function enter(i) {
-  later = i !== scene && ROUTES[route][i].later ? 130 : 0;   // 실패해서 다시 할 때는 안 나옴
+  later = i !== scene && ROUTES[route][i].later ? 200 : 0;   // 실패해서 다시 할 때는 안 나옴
   M = {}; failT = 0; scene = i; me.x = 24; me.dir = 1; cam = 0; read = new Set(); raftX = 0;
   const s = S(); bgCache = makeBg(s);
   farCache = null;
@@ -781,16 +798,15 @@ function drawHow() {                                    // 위아래로 쌓음 (
 }
 
 
-function drawLater() {                                   // 장면 사이에 흐른 시간
+function drawLater() {                                   // 장면 사이: 왜 여기에 왔는지
   const [big, ...sub] = S().later; ctx.textAlign = 'center'; ctx.fillStyle = '#ece6d6'; ctx.font = '12px Galmuri';
-  ctx.globalAlpha = Math.max(0, Math.min(1, (130 - later) / 20, later / 12));
-  const y = HH / 2 - sub.length * 8 + 4; ctx.fillText(big, W / 2, y);
-  ctx.globalAlpha *= 0.55; sub.forEach((l, i) => ctx.fillText(l, W / 2, y + 22 + i * 16)); ctx.globalAlpha = 1; ctx.textAlign = 'left';
+  ctx.globalAlpha = Math.max(0, Math.min(1, (200 - later) / 20, later / 12));
+  const y = HH / 2 - sub.length * 9 + 4; [big, ...sub].forEach((l, i) => ctx.fillText(l, W / 2, y + i * 18)); ctx.globalAlpha = 1; ctx.textAlign = 'left';
 }
 function drawTitle() {                                   // 시점 고르기: 두 선택지만 화면 가운데
   ctx.fillStyle = '#ece6d6'; ctx.textAlign = 'center'; ctx.font = '12px Galmuri';
   const narrow = W < 200, cy = HH / 2;
-  [['괴물로 걷기', narrow ? W / 2 : W / 2 - 52, narrow ? cy - 6 : cy + 4], ['빅토르로 걷기', narrow ? W / 2 : W / 2 + 52, narrow ? cy + 16 : cy + 4]].forEach(([txt, x, y], i) => {
+  [['괴물로 플레이', narrow ? W / 2 : W / 2 - 52, narrow ? cy - 6 : cy + 4], ['빅토르로 플레이', narrow ? W / 2 : W / 2 + 52, narrow ? cy + 16 : cy + 4]].forEach(([txt, x, y], i) => {
     ctx.globalAlpha = sel === i ? 1 : 0.35; ctx.fillText(txt, x, y);
     if (sel === i) R(ctx, x - ctx.measureText(txt).width / 2, y + 4, ctx.measureText(txt).width, 1, '#ece6d6');
   });
@@ -801,7 +817,9 @@ function drawTitle() {                                   // 시점 고르기: �
 function typeTick() {
   if (!box) return;
   const l = box.lines[box.i]; if (box.ch < l.length) box.ch += 0.6;
-  sayEl.textContent = l.slice(0, Math.floor(box.ch));
+  const shown = Math.floor(box.ch), rest = document.createElement('span');
+  rest.style.visibility = 'hidden'; rest.textContent = l.slice(shown);
+  sayEl.replaceChildren(l.slice(0, shown), rest);
 }
 
 const hintEl = document.getElementById('hint');
@@ -812,7 +830,8 @@ function logoTick() {                                    // 타이틀: 첫 화�
 function hintTick() {                                    // 지금 할 일 한 줄 (상자 열렸을 땐 숨김)
   let h = '';
   if (ending === 5) h = '';
-  else if (scene >= 0 && !box && !ending && !later) { const s = S(); h = failT ? (s.mech && s.mech.hint(M)) || '' : (s.mech && s.mech.hint(M)) || ''; }
+  else if (scene >= 0 && !box && !ending && !later) { const s = S(); h = failT ? (s.mech && s.mech.hint(M)) || '' : (s.mech && s.mech.hint(M)) || ''; const th = near(); if (th && !read.has(th.q)) h = '';
+    else if (!h && !failT) { const left = s.things.find(o => !o.auto && !read.has(o.q) && (!o.when || o.when())); if (left && Math.abs(left.x - (me.x + 6)) > 40) h = left.x < me.x ? '아직 살펴볼 곳이 남았습니다 ←' : '아직 살펴볼 곳이 남았습니다 →'; } }
   h = K(h);
   if (hintEl.textContent !== h) hintEl.textContent = h;
   hintEl.classList.toggle('on', !!h && !box);

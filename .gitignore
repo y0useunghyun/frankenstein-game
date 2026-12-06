@@ -2,4 +2,6 @@
 .env*
 .vercel
 .DS_Store
-art/
+art/*.psd
+art/*_x6.png
+

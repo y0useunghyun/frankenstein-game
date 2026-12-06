@@ -11,21 +11,37 @@ const DEATH_Q = {
   boydead: ['나는 아이 입을 막으려고 목덜미를 잡았는데, 잠시 후 그애는 죽어서 내 발치에 누워 있었다.'],
   locket:  ['꼼짝도 않고 아이만 바라보고 있던 나는 아이의 가슴에서 뭔가 빛나는 걸 발견했다.', '세상에서 가장 어여쁜 여인의 초상이었다.'],
   ask:     ['“나를 위해 여자를 만들어달라. 내 존재에 필요한 공감을 함께 나누며 살아갈 수 있도록.”'],
+  south:   ['“당신이 동의한다면, 당신이나 다른 인간이 다시는 우리 모습을 보지 못하게 하겠다. 남아메리카의 광활한 황야로 가겠다.”'],
+  agree:   ['“요구에 응하겠다. 동반자가 되어줄 여자를 넘겨받자마자 유럽을 떠나고, 인간과 가까이 있는 다른 모든 장소에서도 영원히 떠나겠다고 맹세한다면 말이다.”'],
+  swear:   ['“맹세한다. 태양에 대고, 저 푸른 하늘에 대고, 당신이 내 기도를 들어준다면, 태양과 하늘이 존재하는 한 당신이 내 모습을 다시 보는 일은 없을 것이다.”'],
+  follow:  ['나는 그를 따라 스위스를 떠나왔다. 영국의 히스 평원과 스코틀랜드의 사막에서 몇 달을 살았다.', '헤아릴 수 없는 피로와 추위와 굶주림을 참아냈다.', '창 너머에서, 그는 약속대로 내 짝을 만들고 있었다.'],
+  broken:  ['“당신이 시작한 일을 파괴해버리다니, 의도가 무엇인가? 감히 약속을 깨고자 하는가?”'],
+  nomore:  ['“꺼져버려! 나는 약속을 파기한다.”', '“네놈만큼이나 흉측하고 사악한 괴물을 다시는 만들어내지 않겠다.”'],
+  envy:    ['내 존재와 그에 수반되는 말할 수 없는 고통을 초래한 장본인이 감히 행복을 꿈꾸고 있다는 걸 알게 되었을 때,', '무력한 질투와 쓰디쓴 분노가 나를 끔찍하게 허기진 복수심으로 가득 채우고 말았다.', '내가 했던 협박을 기억해낸 나는 그대로 행해야겠다고 결심했다.'],
+  gone:    ['하지만 막상 그녀가 죽었을 때! ……아니, 그때 나는 비참하지 않았다.'],
+  dive:    ['괴물은 몸을 피해 뛰어내리더니 번개 같은 속도로 달려가서 호수로 풍덩 뛰어들었다.'],
   seen:    ['그때 문득 고개를 든 나는 달빛에 비친 악마가 창틀에 서 있는 모습을 보았다.'],
   floe:    ['그리고 지진처럼 엄청난 충격과 함께 빙하가 쩍 쪼개져 어마어마한 굉음을 내며 갈라졌다.'],
   clerval: ['생명이 없는 앙리 클레르발의 시신이 내 앞에 축 늘어져 있는 모습을 보는 순간, 재판도, 동석한 치안판사와 증인들의 존재도 뇌리에서 꿈처럼 사라져버리고 말았다.',
             '“내가 만든 살인 기계가 자네마저, 사랑하는 앙리, 자네 목숨마저 앗아가버렸단 말인가?”'],
   fever:   ['두 달 동안 사경을 헤매며 누워 있었다.', '어떤 때는 괴물의 손가락이 목덜미를 벌써 그러쥐고 있다는 느낌이 들어, 번뇌와 고통에 큰 소리로 비명을 지르기도 했다.'],
+  sleepless: ['클레르발을 잃고 두 달을 앓았다. 몸은 아직 그때에서 돌아오지 못했다.', '권총을 쥔 손에 힘이 잘 들어가지 않는다.'],
   fear:    ['“오늘밤만 지나면 모든 게 안전해질 거야. 하지만 오늘밤은 무서워. 끔찍하게 무서운 밤이야.”'],
   scream:  ['바로 그 순간, 갑자기 날카롭고 소름끼치는 비명소리가 들려왔다.', '엘리자베트가 들어간 바로 그 방에서 나는 소리였다.'],
   bride:   ['그녀는 거기 그렇게 있었다.', '소름 끼치는 악마의 손자국이 목덜미에 남아 있었고, 입술에서 나오던 숨결도 이미 그친 지 오래였다.'],
   grin:    ['괴물의 얼굴에 비웃음이 떠올라 있었다.', '괴물은 악마 같은 손가락을 들어 아내의 시신을 가리키며 나를 조롱하는 시늉을 했다.'],
   shot:    ['허겁지겁 창가로 달려가서 가슴에서 권총을 꺼내어 발사했다.', '그러나 괴물은 몸을 피해 뛰어내리더니 번개 같은 속도로 달려가서 호수로 풍덩 뛰어들었다.'],
   father:  ['아버지는 축적되는 불행의 무게를 견디며 살아갈 수가 없었다.', '며칠 후 아버지는 내 품에서 돌아가셨다.'],
-  graves:  ['바람에 부드럽게 흔들리는 나뭇잎 소리뿐, 만물은 쥐죽은듯 고요했다.', '그들은 죽었고 나는 살았다.'],
+  graves:  ['바람에 부드럽게 흔들리는 나뭇잎 소리뿐, 만물은 쥐죽은듯 고요했다.', '그들은 죽었고 나는 살았다.', '그들을 죽인 살인자 역시 살아있었고, 그를 파멸시키기 위해 나는 지쳐빠진 육신을 질질 끌고 가야만 한다.'],
   vow:     ['풀밭에 무릎을 꿇고 땅바닥에 키스를 하며, 떨리는 입술로 외쳤다.', '“이런 불행을 초래한 악마를 추적할 것을 맹세한다. 그 아니면 내가 치명적인 결투로 죽어갈 때까지.”'],
   laugh:   ['내게 돌아온 대답은 밤의 정적을 뚫고 울려퍼진 악마 같은 너털웃음 소리였다.'],
   mock:    ['“만족스럽군. 한심한 위인 같으니라고! 살겠다고 결심하다니, 아주 만족스러워.”'],
+  cold:    ['북쪽으로 여행을 계속하는 동안, 눈발이 굵어졌고 추위는 도저히 참을 수 없을 정도로 극심해졌다.', '추위, 궁핍과 피로 따위는 내가 운명적으로 견뎌내야 할 고통 중에서는 아무것도 아니었다.'],
+  spent:   ['개들도 몇 마리나 죽어 넘어졌다.', '그리고 나 역시 불안과 압박에 시달리다못해 쓰러지기 일보 직전이 되었다.'],
+  onboard: ['배에 올랐을 때는 원기가 완전히 소진되어, 차라리 가중된 고난에 굴복해버리고 죽어버릴 것만 같았다.', '사명을 완수하지 못한 내게 죽음은 아직도 두려운 일이지만.'],
+  homeward: ['이 광경을 본 선원들은 고국으로의 귀환이 보장되었다고 생각하고 격렬한 환호성을 터뜨렸습니다.', '졸고 있던 프랑켄슈타인이 일어나 소동의 원인을 묻더군요.', '“곧 영국으로 돌아가게 되어 환호를 울리는 겁니다.”'],
+  refuse:  ['“뜻이 정 그렇다면 그렇게 하십시오. 그렇지만 저는 안 갑니다.”', '“대장님은 목표를 포기할 수 있을지 몰라도, 제 목적은 하늘이 부여한 것이니 감히 그럴 수는 없습니다.”', '“내 몸은 쇠약하나 틀림없이 내 복수를 돕는 정령들이 필요한 힘을 줄 겁니다.”'],
+  faint:   ['이 말을 하며 그는 침대에서 벌떡 일어나려 했지만, 몸에 큰 무리가 되었습니다.', '그는 뒤로 쓰러져 혼절하고 말았습니다.', '의사는 진정제를 처방하고는 환자의 요양을 방해하지 말고 쉬게 하라고 했습니다.', '그러면서 제게는 친구의 목숨이 몇 시간 남지 않았다고 말하더군요.'],
   farewell: ['“안녕히, 월턴! 평온함에서 행복을 찾고 야심을 피하세요.”'],
   close:   ['약 반시간 후에 그는 다시 말해보려 했으나 끝내 하지 못했습니다.', '힘없이 내 손을 꼭 잡고서 영영 눈을 감았지요.', '그리고 온화한 미소의 빛도 그 입술에서 덧없이 사라졌습니다.'],
   corpse:  ['선실에 들어갔습니다. 그곳에는 불운했던 내 사랑하는 친구의 시신이 누워 있었습니다.', '그런데 그 시신 위에 몸을 굽히고 있던 형체에 대해서는 도저히 형용할 말을 찾을 수 없습니다.'],
@@ -96,7 +112,7 @@ const DEATHS = {
   // 엘리자베트: 숨을 만한 곳 세 군데를 살피는 사이 방에서 비명 → 창가의 괴물에게 총
   elizabeth: {
     name: '에비앙 · 결혼식 날 밤', w: 420, fx: '',
-    things: [{ x: 56, q: 'fear', who: '빅토르' }, { x: 0, q: 'scream', who: '빅토르', auto: true }, { x: 0, q: 'bride', who: '빅토르', auto: true },
+    things: [{ x: 0, q: 'sleepless', who: '빅토르', auto: true }, { x: 56, q: 'fear', who: '빅토르', when: () => read.has('sleepless') }, { x: 0, q: 'scream', who: '빅토르', auto: true }, { x: 0, q: 'bride', who: '빅토르', auto: true },
       { x: 0, q: 'grin', who: '빅토르', auto: true }, { x: 372, q: 'shot', who: '빅토르', when: () => read.has('grin') }],
     bg(g, w) {
       px(g, 0, 0, w, BG_FLOOR, '#2d2530'); for (let x = 0; x < w; x += 8) px(g, x, 0, 3, BG_FLOOR, '#32293a');
@@ -116,8 +132,9 @@ const DEATHS = {
       hint: m => !read.has('fear') ? '' : !read.has('scream') ? `괴물이 숨어 있을 만한 곳을 살피세요 (${m.seen.length}/3)` : !read.has('bride') ? '엘리자베트의 방으로 달려가세요 →'
         : read.has('grin') && !read.has('shot') ? '창가로 가서 권총을 쏘세요 →' : '',
       done: m => m.mx > 60,
-      init(m) { m.ex = 70; m.seen = []; m.pause = 0; m.k = 0; m.mx = 0; m.spots = [105, 169, 230]; },
+      init(m) { m.w = 0; m.ex = 70; m.seen = []; m.pause = 0; m.k = 0; m.mx = 0; m.spots = [105, 169, 230]; },
       tick(m) {
+        if (!read.has('sleepless')) { me.x = Math.min(me.x, 40); if (++m.w === 30) say('sleepless', '빅토르'); return; }
         if (!read.has('fear')) { me.x = Math.min(me.x, 74); return; }
         if (m.ex < 290) m.ex += 1.2 * PACE;
         if (!read.has('scream')) {
@@ -192,7 +209,7 @@ const DEATHS = {
   // 월턴의 배 선실: 빅토르가 눈을 감고, 괴물이 창으로 들어와 시신 위에 몸을 굽힘
   cabin: {
     name: '북극 · 월턴의 선실', w: 300, fx: '', max: 280,
-    things: [{ x: 168, q: 'farewell', who: '빅토르' }, { x: 0, q: 'close', who: '월턴', auto: true }, { x: 0, q: 'corpse', who: '월턴', auto: true }],
+    things: [{ x: 0, q: 'onboard', who: '빅토르', auto: true }, { x: 0, q: 'homeward', who: '월턴', auto: true }, { x: 0, q: 'refuse', who: '빅토르', auto: true }, { x: 0, q: 'faint', who: '월턴', auto: true }, { x: 0, q: 'farewell', who: '빅토르', auto: true }, { x: 0, q: 'close', who: '월턴', auto: true }, { x: 0, q: 'corpse', who: '월턴', auto: true }],
     bg(g, w) {
       planks(g, 0, 0, w, BG_FLOOR, '#3a2c20', '#281d14', '#4a3a2a', false, 241);
       [0, 96, 206, 294].forEach(x => { px(g, x, 0, 6, BG_FLOOR, '#2c2118'); px(g, x, 0, 1, BG_FLOOR, '#5a4636'); }); px(g, 0, 16, w, 5, '#2c2118');
@@ -203,27 +220,35 @@ const DEATHS = {
       planks(g, 0, BG_FLOOR, w, BG_H - BG_FLOOR, '#33271c', '#231a12', '#423426', false, 242);
     },
     mech: {
-      hint: () => !read.has('farewell') ? '기력이 다했습니다. 침상까지 가세요 →' : '',
+      hint: m => m.ph === 1 ? '그래도 괴물을 쫓아야 합니다. 일어나 걸어 보세요 ←' : '',
       done: () => false,                                   // 걸어서 나가지 않음
-      init(m) { m.k = 0; m.speed = 0.5; m.mx = 252; },
+      init(m) { m.k = 0; m.speed = 0.25; m.mx = 252; m.ph = 0; m.hideMe = 1; m.lock = true; me.x = 150; me.dir = -1; },
       tick(m) {
-        if (!read.has('farewell')) return;
-        m.hideMe = 1; m.lock = true; m.k++;
+        if (m.ph === 0) {
+          if (++m.k === 40) say('onboard', '빅토르', () => say('homeward', '월턴', () => say('refuse', '빅토르', () => { m.ph = 1; m.hideMe = 0; m.lock = false; m.sx = me.x; })));
+          return;
+        }
+        if (m.ph === 1) {
+          if (Math.abs(me.x - m.sx) > 20) { m.ph = 2; m.lock = true; m.hideMe = 1; say('faint', '월턴', () => say('farewell', '빅토르', () => { m.ph = 3; m.k = 0; })); }
+          return;
+        }
+        if (m.ph !== 3) return;
+        m.k++;
         if (m.k === 70) say('close', '월턴');
         if (m.k === 170) m.in = 1;
-        if (m.k > 170 && m.mx > 160) m.mx -= 0.9 * PACE;
-        if (m.k === 270) say('corpse', '월턴', () => say('vend', '월턴', () => say('maker', '괴물', () => say('raft', '괴물'))));
-        if (m.k > 285) m.out = Math.min(1, (m.k - 285) / 40);                                                              // 창밖으로 뛰어내림
-        if (m.k === 340) say('leap', '월턴', () => enter(scene + 1));
+        if (m.k > 210 && m.mx > 160) m.mx -= 0.9 * PACE;
+        if (m.k === 310) say('corpse', '월턴', () => say('vend', '월턴', () => say('maker', '괴물', () => say('raft', '괴물'))));
+        if (m.k > 325) m.out = Math.min(1, (m.k - 325) / 40);                                                              // 창밖으로 뛰어내림
+        if (m.k === 380) say('leap', '월턴', () => enter(scene + 1));
       },
       draw(m) {
         const out = read.has('close');
         if (!out) { flame(124, 87); ctx.fillStyle = 'rgba(242,165,65,.07)'; ctx.beginPath(); ctx.arc(125, 92, 46 + Math.sin(t / 9) * 2, 0, 7); ctx.fill(); }
         if (m.hideMe) { lying(VICTOR[0], 148, 97); R(ctx, 160, 90, 38, 6, '#8a8676'); R(ctx, 160, 90, 38, 1, '#a8a492'); }
-        if (m.k < 170) npc(VICTOR_FRIEND, read.has('farewell') ? 128 : 104, 1);
-        else if (m.k > 250) npc(VICTOR_FRIEND, 40, 1);                                                                     // 소리를 듣고 돌아온 월턴
+        if (m.ph < 3 || m.k < 170) npc(VICTOR_FRIEND, m.ph < 2 ? 104 : 128, 1);
+        else if (m.k > 290) npc(VICTOR_FRIEND, 40, 1);                                                                     // 소리를 듣고 돌아온 월턴
         if (out) shade(0.35, '8,12,26');
-        if (m.in && !(m.out >= 1)) { const o = m.out || 0; npc(ME[m.mx > 160 || o ? walk() : 0], m.mx + o * 80, o ? 1 : -1, 1 - o * o, FLOOR - Math.sin(o * Math.PI / 2) * 40); }
+        if (m.in && !(m.out >= 1)) { const o = m.out || 0, d = Math.min(1, (m.k - 170) / 40); npc(ME[d === 1 && (m.mx > 160 || o) ? walk() : 0], m.mx + o * 80, o ? 1 : -1, d * (1 - o * o), FLOOR - (1 - d) * 40 - Math.sin(o * Math.PI / 2) * 40); }
       },
     },
   },
@@ -296,6 +321,79 @@ const DEATHS = {
   },
 
   // 괴물의 길: 월턴의 선실. 이미 죽은 창조자 앞에 섬
+  betray: {
+    name: '오크니 · 작업장 창밖', w: 320, fx: 'night',
+    things: [{ x: 209, q: 'follow', who: '괴물' }, { x: 0, q: 'broken', who: '괴물', auto: true }, { x: 0, q: 'nomore', who: '빅토르', auto: true }, { x: 0, q: 'window', who: '괴물', auto: true }],
+    bg(g, w) {
+      sky(g, w, 0, 74, ['#0a0d14', '#111722', '#18202e']); stars(g, w, 60, 40, 401);
+      waves(g, 0, 74, w, 44, '#0e1824', '#22344a', 402);
+      stonewall(g, 150, 62, 124, BG_FLOOR - 62, '#3a3842', '#2a2830', '#4a4852', 403);
+      for (let i = 0; i < 26; i++) px(g, 140 + i, 62 - i, 144 - i * 2, 1, i % 2 ? '#4a3e2a' : '#3a3020');
+      windowFrame(g, 196, 76, 26, 18, '#1a1820', '#f2c26b', '#2a2830');
+      for (let y = BG_FLOOR; y < BG_FLOOR + 12; y++) for (let x = 188 - (y - BG_FLOOR); x < 230 + (y - BG_FLOOR); x++) if (BAYER[(y & 3) * 4 + (x & 3)] < 3) px(g, x, y, 1, 1, '#3a3424');
+      px(g, 0, BG_FLOOR, w, BG_H - BG_FLOOR, '#24262a'); speck(g, 0, BG_FLOOR, w, 26, '#34363c', w * 2, 404);
+      [[30, 6], [92, 4], [292, 7]].forEach(([x, h]) => { px(g, x, BG_FLOOR - h, 12, h, '#3a3c44'); px(g, x + 2, BG_FLOOR - h, 6, 1, '#4e5058'); });
+    },
+    mech: {
+      hint: () => !read.has('follow') ? '나를 만든 사람이 섬의 작업장에 있습니다. 불 켜진 창가로 다가가세요 →' : '',
+      init(m) { m.k = 0; },
+      tick(m) {
+        if (!read.has('follow')) { me.x = Math.min(me.x, 214); return; }
+        if (read.has('window')) { m.lock = false; return; }
+        m.lock = true; m.k++;
+        if (m.k === 90) say('broken', '괴물', () => say('nomore', '빅토르', () => say('window', '괴물')));
+      },
+      draw(m) {
+        const tearing = m.k > 15 && m.k < 75, j = tearing ? ((t >> 2) % 2) : 0;
+        R(ctx, 197, 77, 24, 16, '#f2c26b'); R(ctx, 197, 88, 24, 2, '#5a4430');
+        if (m.k <= 15) R(ctx, 200, 85, 12, 3, '#76866f');
+        else [[199, 86], [205, 87], [210, 85], [215, 87]].forEach(([x, y], i) => R(ctx, x + (tearing ? ((t + i * 3) >> 2) % 3 - 1 : 0), y - (tearing ? (t + i * 5) % 6 : 0), 3, 2, '#76866f'));
+        R(ctx, 213 + j, 79, 4, 4, '#26222b'); R(ctx, 211 + j, 83, 8, 6, '#26222b');
+        R(ctx, 208, 77, 1, 16, '#1a1820'); R(ctx, 197, 84, 24, 1, '#1a1820');
+      },
+    },
+  },
+
+  inn: {
+    name: '에비앙 · 여관 창밖', w: 400, fx: '', max: 380,
+    things: [{ x: 204, q: 'envy', who: '괴물' }, { x: 0, q: 'gone', who: '괴물', auto: true }, { x: 0, q: 'dive', who: '빅토르', auto: true }],
+    bg(g, w) {
+      sky(g, w, 0, 70, ['#0c0e1c', '#141a30', '#1e2742']); stars(g, w, 56, 50, 411); moon(g, 330, 24, 7, '#e8dca0', ['#c8bc80', '#2a3450']);
+      range(g, w, 74, 18, 4.2, '#1a2034', '#151a2c');
+      waves(g, 0, 74, w, 44, '#121c30', '#26385a', 412);
+      stonewall(g, 70, 56, 170, BG_FLOOR - 56, '#4a4250', '#36303c', '#5a5262', 413);
+      for (let i = 0; i < 22; i++) px(g, 62 + i, 56 - i, 186 - i * 2, 1, i % 2 ? '#3a2d3a' : '#2e2430');
+      windowFrame(g, 104, 70, 20, 16, '#15121a', '#1e2236', '#3a2d22');
+      windowFrame(g, 190, 74, 28, 22, '#15121a', '#e8b860', '#3a2d22');
+      for (let y = BG_FLOOR; y < BG_FLOOR + 12; y++) for (let x = 184 - (y - BG_FLOOR); x < 224 + (y - BG_FLOOR); x++) if (BAYER[(y & 3) * 4 + (x & 3)] < 3) px(g, x, y, 1, 1, '#3a3424');
+      px(g, 0, BG_FLOOR, 300, BG_H - BG_FLOOR, '#26281f'); speck(g, 0, BG_FLOOR, 300, 26, '#343828', 600, 414);
+      waves(g, 300, BG_FLOOR - 2, w - 300, BG_H - BG_FLOOR + 2, '#121c30', '#26385a', 415); px(g, 296, BG_FLOOR - 2, 6, 4, '#3a3c44');
+    },
+    mech: {
+      hint: m => !read.has('envy') ? '오늘은 그의 결혼식 날 밤입니다. 불 켜진 창가로 다가가세요 →' : m.run && !read.has('dive') ? '빅토르가 총을 쏩니다. 호수로 달아나세요 →' : '',
+      done: () => false,
+      init(m) { m.k = 0; m.v = 0; m.run = 0; m.out = 0; },
+      tick(m) {
+        if (!read.has('envy')) { me.x = Math.min(me.x, 214); return; }
+        if (!read.has('gone')) { m.lock = true; m.hideMe = m.k > 10 && m.k < 100; if (++m.k === 110) say('gone', '괴물'); return; }
+        if (!m.run) { m.lock = true; m.hideMe = false; if (++m.v === 80) { m.run = 1; m.lock = false; } return; }
+        if (!read.has('dive')) { if (me.x > 300) say('dive', '빅토르', () => { m.lock = true; m.hideMe = true; }); return; }
+        if (++m.out === 70) enter(scene + 1);
+      },
+      draw(m) {
+        ctx.save(); ctx.beginPath(); ctx.rect(191, 75, 26, 20); ctx.clip();
+        R(ctx, 191, 75, 26, 20, read.has('gone') ? '#8a6a40' : '#e8b860'); R(ctx, 191, 90, 26, 5, '#d8d2c4');
+        if (!read.has('envy') || m.k <= 10) npc(ELIZABETH, 196, 1, 1, 100);
+        else lying(ELIZABETH, 193, 92);
+        if (m.v > 30) npc(VICTOR[0], 206, -1, 1, 100);
+        ctx.restore(); R(ctx, 203, 75, 1, 20, '#15121a'); R(ctx, 191, 84, 26, 1, '#15121a');
+        if (m.v >= 62 && m.v < 70) { R(ctx, 199, 86, 6, 2, '#ffe08a'); shade(0.4, '255,240,200'); }
+        if (m.k > 10 && !read.has('gone')) shade(1);
+        if (m.out && m.out < 30) { R(ctx, me.x - 4 - m.out, FLOOR - 1, 8 + m.out * 2, 1, '#8aa0c0'); npc(ME[0], me.x, 1, 1 - m.out / 30, FLOOR + m.out); }
+      },
+    },
+  },
+
   wake: {
     name: '북극 · 월턴의 선실', w: 300, fx: '', max: 280,
     things: [{ x: 168, q: 'vend', who: '월턴' }, { x: 0, q: 'maker', who: '괴물', auto: true }, { x: 0, q: 'raft', who: '괴물', auto: true }, { x: 0, q: 'leap', who: '월턴', auto: true }],
@@ -303,8 +401,9 @@ const DEATHS = {
     mech: {
       hint: () => !read.has('vend') ? '당신을 만든 사람이 숨을 거두었습니다. 시신 앞으로 가세요 ←' : '',
       done: () => false,
-      init(m) { m.k = 0; me.x = 240; me.dir = -1; },
+      init(m) { m.k = 0; m.in = 0; m.lock = true; m.hideMe = true; me.x = 240; me.dir = -1; },
       tick(m) {
+        if (m.in < 1) { m.in = Math.min(1, m.in + 1 / 40); if (m.in === 1) { m.lock = false; m.hideMe = false; } return; }
         if (!read.has('vend')) return;
         m.lock = true; m.k++;
         if (m.k === 30) say('maker', '괴물', () => say('raft', '괴물'));
@@ -315,6 +414,7 @@ const DEATHS = {
         lying(VICTOR[0], 148, 97); R(ctx, 160, 90, 38, 6, '#8a8676'); R(ctx, 160, 90, 38, 1, '#a8a492');
         if (read.has('vend') || me.x < 200) npc(VICTOR_FRIEND, 60, 1);
         shade(0.35, '8,12,26');
+        if (m.in < 1) npc(ME[0], 240, -1, m.in, FLOOR - (1 - m.in) * 40);
         if (m.out && m.out < 1) npc(ME[walk()], me.x + m.out * (240 - me.x), 1, 1 - m.out * m.out, FLOOR - Math.sin(m.out * Math.PI / 2) * 40);
       },
     },
