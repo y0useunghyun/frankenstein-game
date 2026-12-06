@@ -723,6 +723,17 @@ function draw() {
   s.things.forEach(th => {
     th.draw && th.draw(ctx, t);
     if (th.light) { ctx.fillStyle = 'rgba(242,165,65,.06)'; ctx.beginPath(); ctx.arc(th.x, 100, 34 + Math.sin(t / 9) * 2, 0, 7); ctx.fill(); }
+  });
+  people.forEach(p => { if (!p.gone) { const sp = sprite(VILLAGER[p.run ? (t >> 3) % 2 : 0]);
+    ctx.save(); ctx.translate(Math.round(p.x), FLOOR - sp.height); if (p.run === 1) { ctx.scale(-1, 1); ctx.translate(-sp.width, 0); }
+    ctx.drawImage(sp, 0, 0); ctx.restore();
+    if (p.run && Math.abs(p.x - me.x) < 90) { ctx.fillStyle = '#ece6d6'; ctx.font = '12px Galmuri'; ctx.fillText('!', p.x + 3, FLOOR - 18); } } });
+  s.mech && s.mech.draw(M);
+  if (!M.hideMe) {
+  const sp = sprite((route === 'victor' ? VICTOR : ME)[(me.step >> 4) % 2]), mx = Math.round(me.x), my = FLOOR - sp.height + (ending === 2 ? -2 : 0);
+  ctx.save(); ctx.translate(mx, my); if (me.dir < 0) { ctx.scale(-1, 1); ctx.translate(-sp.width, 0); } ctx.globalAlpha = M.stun ? 0.5 + 0.5 * ((t >> 2) % 2) : 1; ctx.drawImage(sp, 0, 0); ctx.restore(); ctx.globalAlpha = 1;
+  }
+  s.things.forEach(th => {
     if (!th.auto && !read.has(th.q) && (!th.when || th.when()) && !box && !ending) {            // 아직 안 읽은 곳: 깜빡이는 표시
       // 누를 수 있는 곳: 바닥에 퍼지는 빛 + 통통 튀는 노란 마름모. 가까이 가면 키 말풍선
       const n = near() === th, bob = Math.round(Math.abs(Math.sin(t / 10)) * -4), y = 66 + bob;
@@ -736,15 +747,6 @@ function draw() {
       }
     }
   });
-  people.forEach(p => { if (!p.gone) { const sp = sprite(VILLAGER[p.run ? (t >> 3) % 2 : 0]);
-    ctx.save(); ctx.translate(Math.round(p.x), FLOOR - sp.height); if (p.run === 1) { ctx.scale(-1, 1); ctx.translate(-sp.width, 0); }
-    ctx.drawImage(sp, 0, 0); ctx.restore();
-    if (p.run && Math.abs(p.x - me.x) < 90) { ctx.fillStyle = '#ece6d6'; ctx.font = '12px Galmuri'; ctx.fillText('!', p.x + 3, FLOOR - 18); } } });
-  s.mech && s.mech.draw(M);
-  if (!M.hideMe) {
-  const sp = sprite((route === 'victor' ? VICTOR : ME)[(me.step >> 4) % 2]), mx = Math.round(me.x), my = FLOOR - sp.height + (ending === 2 ? -2 : 0);
-  ctx.save(); ctx.translate(mx, my); if (me.dir < 0) { ctx.scale(-1, 1); ctx.translate(-sp.width, 0); } ctx.globalAlpha = M.stun ? 0.5 + 0.5 * ((t >> 2) % 2) : 1; ctx.drawImage(sp, 0, 0); ctx.restore(); ctx.globalAlpha = 1;
-  }
   ctx.restore();
   if (s.fx === 'rain') rain(s.rainIn, cx);
   if (s.fx === 'snow') drops.forEach(d => R(ctx, d.x, d.y, 1, 1, '#ffffffcc'));
@@ -869,5 +871,6 @@ flowTick();
 const qs = new URLSearchParams(location.search).get('scene'); if (qs !== null) { if (new URLSearchParams(location.search).get('route') === 'victor') route = 'victor'; landing = false; document.body.classList.remove('landing'); fit(); howto = false; enter(+qs); }
 const qi = new URLSearchParams(location.search).get('intro'); if (qi !== null) { landing = false; document.body.classList.remove('landing'); fit(); howto = false; startIntro(); for (let i = 0; i < +qi; i++) { box.ch = 999; stepBox(); } }
 </script>
+<script src="bgm.js"></script>
 </body>
 </html>

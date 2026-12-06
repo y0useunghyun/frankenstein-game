@@ -42,8 +42,8 @@
   .center { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2em; height: 100%; text-align: center; }
   .center .logo { width: 46%; image-rendering: pixelated; }
   .hero { position: absolute; left: 50%; transform: translateX(-50%); bottom: 26%; height: 66%; image-rendering: pixelated; }
-    border-image: url(dialog.png) 13 18 18 12 fill stretch; image-rendering: pixelated; padding: .2em .6em; }
-  .start { font-size: .8em; color: #0b0a0d; background: #f1d54a; padding: .6em 1.4em; text-decoration: none; }  #front { position: fixed; inset: 0; overflow: hidden; display: none; }
+  .start { font-size: .8em; color: #0b0a0d; background: #f1d54a; padding: .6em 1.4em; text-decoration: none; }
+  #front { position: fixed; inset: 0; overflow: hidden; display: none; }
   body.landing #front { display: block; }
   #flow { position: absolute; left: 50%; top: 0; width: min(880px, 90vw); transform: translateX(-50%); will-change: transform;
     font-size: 15px; line-height: 1.9; color: #ece6d6; opacity: .3; word-break: keep-all; }
@@ -64,7 +64,7 @@
   </section>
 
   <section class="slide">
-    <div class="pic"><img src="art/talk_lab.png" alt=""></div>
+    <div class="pic"><img src="art/talk/lab.png" alt=""></div>
     <img class="hero" src="art/victor.png" alt="빅토르">
     <div class="box">빅토르는 한 가지에 몰두한 사람이라는 생각이 들었다.</div>
   </section>
@@ -93,12 +93,12 @@
   </section>
 
   <section class="slide">
-    <div class="pic grid"><img src="art/cap/creature_0.png" alt=""><img src="art/cap/creature_1.png" alt=""><img src="art/cap/creature_2.png" alt=""><img src="art/cap/creature_3.png" alt=""><img src="art/cap/creature_4.png" alt=""><img src="art/cap/creature_5.png" alt=""><img src="art/cap/creature_6.png" alt=""><img src="art/cap/creature_7.png" alt=""><img src="art/cap/creature_8.png" alt=""><img src="art/cap/creature_9.png" alt=""></div>
-    <div class="box">괴물은 작업실에서 깨어나 숲과 마을을 떠돌고,<br>사람들에게 다가가려다 번번이 쫓겨납니다.</div>
+    <div class="pic grid"><img src="art/talk/c0.png" alt=""><img src="art/talk/c1.png" alt=""><img src="art/talk/c2.png" alt=""><img src="art/talk/c3.png" alt=""><img src="art/talk/c4.png" alt=""><img src="art/talk/c5.png" alt=""><img src="art/talk/c6.png" alt=""><img src="art/talk/c7.png" alt=""><img src="art/talk/c8.png" alt=""><img src="art/talk/c9.png" alt=""><img src="art/talk/c10.png" alt=""><img src="art/talk/c11.png" alt=""></div>
+    <div class="box">괴물은 사람들에게 다가가려다 번번이 쫓겨나고,<br>빅토르에게 짝을 약속받지만 그 약속이 깨집니다.</div>
   </section>
 
   <section class="slide">
-    <div class="pic grid"><img src="art/cap/victor_0.png" alt=""><img src="art/cap/victor_1.png" alt=""><img src="art/cap/victor_3.png" alt=""><img src="art/cap/victor_4.png" alt=""><img src="art/cap/victor_5.png" alt=""><img src="art/cap/victor_6.png" alt=""><img src="art/cap/victor_7.png" alt=""></div>
+    <div class="pic grid"><img src="art/talk/v0.png" alt=""><img src="art/talk/v1.png" alt=""><img src="art/talk/v2.png" alt=""><img src="art/talk/v3.png" alt=""><img src="art/talk/v4.png" alt=""><img src="art/talk/v5.png" alt=""><img src="art/talk/v6.png" alt=""><img src="art/talk/v7.png" alt=""><img src="art/talk/v8.png" alt=""><img src="art/talk/v9.png" alt=""></div>
     <div class="box">빅토르는 자기가 만든 괴물에게 쫓기며<br>가족과 친구를 하나씩 잃어 갑니다.</div>
   </section>
 
@@ -137,6 +137,7 @@
     history.replaceState(null, '', '#' + i);
   };
   addEventListener('keydown', e => {
+    if (e.repeat) return;
     if (['ArrowRight', 'ArrowDown', ' ', 'Enter', 'PageDown'].includes(e.key)) show(i + 1);
     if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) show(i - 1);
     if (e.key === 'f') document.documentElement.requestFullscreen?.();
@@ -144,5 +145,6 @@
   addEventListener('click', e => e.target.closest('a') || show(e.clientX < innerWidth / 4 ? i - 1 : i + 1));
   show(i);
 </script>
+<script src="bgm.js"></script>
 </body>
 </html>
