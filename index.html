@@ -67,6 +67,9 @@
     box-shadow: 0 4px 0 #9a8420, 0 0 0 3px #0b0a0d; cursor: pointer; }
   #start:active { transform: translateY(3px); box-shadow: 0 1px 0 #9a8420, 0 0 0 3px #0b0a0d; }
   body.landing #start { display: block; }
+  #novelLink { display: none; font: 15px var(--batang); color: #ece6d6; text-decoration: none; opacity: .7; }
+  body.landing #novelLink { display: block; }
+  #novelCred { position: fixed; left: 16px; bottom: max(20px, env(safe-area-inset-bottom)); z-index: 26; font: 15px var(--batang); color: #ece6d6; text-decoration: none; padding: 10px 4px; }
   body.landing .pad { display: none !important; }
   #app { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
   /* 폰 세로 = 게임기처럼: 위 게임 화면 · 그 아래 대화창 · 맨 아래 버튼 */
@@ -101,8 +104,9 @@
 </div>
 <img id="cover" src="title.png" alt="프랑켄슈타인">
 <button id="start">게임 시작하기</button>
+<a class="novel" id="novelLink" href="novel.html">원문 보기</a>
 </div>
-<div id="credits"><div id="roll"></div><button id="skip">건너뛰기 ▶▶</button></div>
+<div id="credits"><div id="roll"></div><a class="novel" id="novelCred" href="novel.html">원문 보기</a><button id="skip">건너뛰기 ▶▶</button></div>
 <div class="pad" id="padL"><button data-k="left" aria-label="왼쪽">◀</button><button data-k="right" aria-label="오른쪽">▶</button></div>
 <div class="pad" id="padR"><button data-k="act" aria-label="읽기">●</button></div>
 </div>
@@ -148,10 +152,10 @@ const Q = {
   yard:   ['그리고 살던 집에 딸린 안뜰에 몸을 숨기고, 거기서 끔찍한 괴로움에 밤새도록 서성거리며, 귀를 쫑긋 세우고 무슨 소리가 날 때마다 내가 그토록 참담하게 생명을 불어넣은 악마 같은 시체가 다가올까 두려움에 떨었다.'],
   lake:   ['훤히 밝히는 번개 불빛에 호수의 수면은 광활한 불바다가 되었다.', '“윌리엄, 사랑하는 천사! 이것이 네 장례식이다. 너를 위한 비가다!”'],
   tree:   ['이렇게 말하는 순간, 어둠 속 나뭇등걸 뒤에서 내 근처로 슬며시 지나가는 형체를 보았다.', '번갯불의 섬광에 정체가 뚜렷하게 드러났다.', '놈이 바로 살인자였다! 의심의 여지가 없었다.'],
-  mate:   ['“모든 인간이 제 가슴에 품을 반려자를 맞고, 모든 짐승이 제 짝을 찾는데, 나만 혼자여야 한단 말인가? 내게도 사랑의 감정이 있었는데, 돌아온 건 혐오와 경멸뿐이었다.'],
+  mate:   ['“모든 인간이 제 가슴에 품을 반려자를 맞고, 모든 짐승이 제 짝을 찾는데, 나만 혼자여야 한단 말인가? 내게도 사랑의 감정이 있었는데, 돌아온 건 혐오와 경멸뿐이었다.”'],
   work:   ['나는 광기에 사로잡힌 채 그와 같은 존재를 또하나 만들어주겠다던 약속을 떠올리고는, 격한 감정에 부들부들 떨며 내가 몰두해 만들고 있던 것을 갈가리 찢어버렸다.'],
   window: ['그러나 기억하라, 네놈의 결혼식 날 밤, 내가 함께 있겠다.'],
-  sled:   ['그 몇 주 전, 나는 썰매와 개 몇마리를 구해 도저히 믿지 못할 속도로 설원을 가르고 달렸다.', '나는 북극의 영원한 얼음을 쫓아갈 테니.'],
+  sled:   ['놈은 가끔 나무껍질이나 돌에 글귀를 새겨 길을 안내하고 내 분노를 촉발시켰다.', '“나를 따르라. 나는 북극의 영원한 얼음을 쫓아갈 테니.”', '나는 썰매와 개 몇마리를 구해 도저히 믿지 못할 속도로 설원을 가르고 달렸다.'],
   crack:  ['그런데 지금, 숙적이 내 손에 당장이라도 잡힐 것만 같은 이때, 내 모든 희망은 갑자기 꺼져버렸고 어느 때보다도 막막하게 놈의 자취를 놓치고 말았다.',
            '그리고 지진처럼 엄청난 충격과 함께 빙하가 쩍 쪼개져 어마어마한 굉음을 내며 갈라졌다.'],
   paddle: ['나는 곧 썰매 일부를 부수어 노를 만들었다.', '이렇게 해서 엄청난 피로와 싸우며 이 얼음뗏목을 당신 배가 있는 쪽으로 저어 올 수 있었다.'],
@@ -216,7 +220,6 @@ const R = (g, x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x | 0, y | 0, w | 
 const CREATURE = [
   { name: '잉골슈타트 · 꼭대기 층 작업실', w: 320, fx: 'rain', rainIn: [[162, 32, 36, 42]],
     things: [
-      { x: 74, q: 'body', who: '빅토르', draw(g, t) { R(g, 70, 84, 4, 8, '#ece6d6'); R(g, 71, 80 + (t % 20 < 10), 2, 4, '#f2a541'); } },
       { x: 180, q: 'born', who: '괴물', auto: true },
     ] },
   { name: '숲', w: 400, fx: 'night',
@@ -237,7 +240,6 @@ const CREATURE = [
     ] },
   { name: '몽탕베르 · 메르드글라스 빙하', w: 420, fx: 'snow',
     things: [
-      { x: 140, q: 'ice', who: '빅토르' },
       { x: 320, q: 'peak', who: '괴물', auto: true },
       { x: 0, q: 'ask', who: '괴물', auto: true }, { x: 0, q: 'south', who: '괴물', auto: true },
       { x: 0, q: 'agree', who: '빅토르', auto: true }, { x: 0, q: 'swear', who: '괴물', auto: true },
@@ -245,7 +247,7 @@ const CREATURE = [
   { name: '북극', w: 380, fx: 'snow', last: true,
     things: [
       { x: 75, q: 'ship', who: '월턴' },
-      { x: 300, q: 'floe', who: '빅토르', draw(g) { R(g, 300 + raftX, 116, 30, 4, '#e8eef2'); R(g, 300 + raftX, 120, 30, 2, '#8fa0b2'); } },
+      { x: 300, q: 'floe', who: '괴물', draw(g) { R(g, 300 + raftX, 116, 30, 4, '#e8eef2'); R(g, 300 + raftX, 120, 30, 2, '#8fa0b2'); } },
     ] },
 ];
 
@@ -264,11 +266,11 @@ const VROUTE = [
   { name: '몽탕베르 · 메르드글라스 빙하', w: 420, fx: 'snow',
     things: [
       { x: 140, q: 'ice', who: '빅토르' },
-      { x: 320, q: 'ask', who: '괴물', auto: true },
+      { x: 320, q: 'ask', who: '괴물', auto: true }, { x: 320, q: 'south', who: '괴물', auto: true }, { x: 320, q: 'agree', who: '빅토르', auto: true }, { x: 320, q: 'swear', who: '괴물', auto: true },
     ] },
   { name: '오크니 · 외딴 작업장', w: 360, fx: 'night',
     things: [
-      { x: 0, q: 'seen', who: '빅토르', auto: true }, { x: 135, q: 'work', who: '빅토르', when: () => read.has('seen') },
+      { x: 0, q: 'doubt', who: '빅토르', auto: true }, { x: 0, q: 'seen', who: '빅토르', auto: true }, { x: 135, q: 'work', who: '빅토르', when: () => read.has('seen') },
       { x: 0, q: 'mate', who: '괴물', auto: true }, { x: 0, q: 'window', who: '괴물', auto: true },
     ] },
   { name: '북극 · 썰매', w: 560, fx: 'snow', max: 520,
@@ -324,7 +326,7 @@ CREATURE[0].mech = {
   hint: () => '',                                     // 작업실: 다가가면 빅토르가 비명을 지르며 달아남
   init(m) { m.vx = 210; },
   tick(m) { if (!m.run && dist(me.x, m.vx) < 40) { m.run = 1; say('born', '괴물'); } else if (m.run) m.vx += 1.8; },
-  draw(m) { if (m.vx < 292) { npc(VICTOR[m.run ? walk() : 0], m.vx, m.run ? 1 : -1); if (m.run) bang(m.vx + 3, FLOOR - 20); } },
+  draw(m) { R(ctx, 70, 84, 4, 8, '#ece6d6'); R(ctx, 71, 80 + (t % 20 < 10), 2, 4, '#f2a541'); if (m.vx < 292) { npc(VICTOR[m.run ? walk() : 0], m.vx, m.run ? 1 : -1); if (m.run) bang(m.vx + 3, FLOOR - 20); } },
 };
 CREATURE[1].mech = {
   hint: m => read.has('fire') && m.fed < 3 ? `불이 꺼져 갑니다. 반짝이는 땔감을 주워 와 불에 넣으세요 (${m.fed}/3)` : '',                                     // 숲: 불이 꺼지지 않게 땔감을 세 번 날라 옴
@@ -382,14 +384,15 @@ CREATURE[3].mech = {
   draw(m) { m.th.forEach(x => npc(VILLAGER[m.cd > 40 ? 1 : 0], x, -1)); m.st.forEach(o => R(ctx, o.x - 1, o.y - 1, 3, 3, '#6d6f78')); },
 };
 CREATURE[4].mech = {
-  hint: () => read.has('ice') && !read.has('peak') ? '나를 만든 사람이 앞서 걸어갑니다. 따라잡으세요 →' : '',                                     // 빙하: 앞서 걷는 빅토르를 따라잡음
+  hint: m => m.go && !read.has('peak') ? '나를 만든 사람이 앞서 걸어갑니다. 따라잡으세요 →' : '',                                     // 빙하: 앞서 걷는 빅토르를 따라잡음
   init(m) { m.vx = 250; },
   tick(m) {
-    if (!read.has('ice') || read.has('peak')) return;
+    if (me.x > 110) m.go = 1;
+    if (!m.go || read.has('peak')) return;
     if (m.vx < 330) m.vx += 0.5 * PACE;
     if (dist(me.x, m.vx) < 16) say('peak', '괴물', () => say('ask', '괴물', () => say('south', '괴물', () => say('agree', '빅토르', () => say('swear', '괴물')))));
   },
-  draw(m) { if (read.has('ice')) npc(VICTOR[m.vx < 330 && !read.has('peak') ? walk() : 0], m.vx, read.has('peak') ? -1 : 1); },
+  draw(m) { if (m.go) npc(VICTOR[m.vx < 330 && !read.has('peak') ? walk() : 0], m.vx, read.has('peak') ? -1 : 1); },
 };
 CREATURE[5].mech = {
   hint: () => read.has('ship') ? '빅토르가 썰매로 쫓아옵니다. 붙잡히기 전에 뗏목까지 가세요 →' : '',                                     // 북극: 썰매로 쫓아오는 빅토르보다 먼저 뗏목까지
@@ -434,7 +437,7 @@ VROUTE[2].mech = {
   init(m) { m.cx = 440; },
   tick(m) {
     if (!read.has('ice') || read.has('ask')) return;
-    m.lock = true; m.cx -= 1.7; if (m.cx - me.x < 18) { m.lock = false; say('ask', '괴물'); }
+    m.lock = true; m.cx -= 1.7; if (m.cx - me.x < 18) { m.lock = false; say('ask', '괴물', () => say('south', '괴물', () => say('agree', '빅토르', () => say('swear', '괴물')))); }
   },
   draw(m) { if (read.has('ice')) npc(ME[read.has('ask') ? 0 : walk()], m.cx, -1); },
 };
@@ -442,7 +445,7 @@ VROUTE[3].mech = {
   hint: () => read.has('seen') && !read.has('work') ? '괴물의 짝을 만들던 작업대입니다. 약속을 깨고 찢어 버리세요' : '',   // 오크니: 창가의 괴물을 봄 → 만들던 것을 찢음 → 몇 시간 뒤 찾아와 위협
   init(m) { m.k = 0; m.cx = 350; },
   tick(m) {
-    if (!read.has('seen')) { if (me.x > 84) say('seen', '빅토르'); return; }
+    if (!read.has('seen')) { if (me.x > 84) say('doubt', '빅토르', () => say('seen', '빅토르')); return; }
     if (!read.has('work')) { me.x = Math.min(me.x, 200); return; }
     if (read.has('window')) { m.lock = false; if (m.cx < 380) m.cx += 2.2 * PACE; return; }
     m.lock = true; m.k++;
@@ -502,15 +505,15 @@ CREATURE.splice(0, CREATURE.length, CREATURE[0], CREATURE[1], CREATURE[3], CREAT
 // 장면 사이 검은 화면: 왜 여기에 왔는지
 [[CREATURE, { 1: ['만들어지자마자 버림받은 괴물은', '작업실을 나와 숲을 헤맸다.'], 2: ['먹을 것과 쉴 곳을 찾아', '사람 사는 마을로 내려왔다.'],
    3: ['마을에서 돌팔매질을 당하고', '외딴 오두막 옆 헛간에 숨어 지냈다.'], 4: ['헛간에 숨어 한 가족을 지켜보며', '말과 글을 배웠다. 이제 다가갈 때다.'],
-   5: ['가족에게도 쫓겨난 괴물은', '자기를 만든 이를 찾아 제네바로 갔다.'], 6: ['빅토르를 만나 담판을 짓기 위해', '몽탕베르 빙하에서 그를 기다렸다.'],
+   5: ['가족에게도 쫓겨난 괴물은', '실험실 옷 주머니의 일지를 들고', '자기를 만든 이를 찾아 제네바로 갔다.'], 6: ['빅토르를 만나 담판을 짓기 위해', '몽탕베르 빙하로 그를 뒤쫓았다.'],
    7: ['빅토르는 짝을 만들어 주기로 약속했다.', '괴물은 몰래 그를 따라 오크니 섬까지 왔다.'],
    8: ['빅토르가 엘리자베트와 결혼식을 올렸다.', '괴물은 협박대로 신혼 여관을 찾아갔다.'],
    9: ['아내를 잃은 빅토르는 괴물을 쫓기 시작했다.', '괴물은 그를 북극까지 끌고 왔다.'], 10: ['빅토르가 배 위에서 죽었다.', '괴물은 뗏목을 타고 와 창문으로 숨어들었다.'],
    11: ['빅토르가 죽자, 괴물은', '지구의 최북단으로 떠났다.'] }],
  [VROUTE, { 1: ['동생 윌리엄이 살해됐다는', '편지를 받고 제네바로 돌아왔다.'], 2: ['괴로운 마음을 달래려', '몽탕베르 빙하에 올랐다.'],
-   3: ['괴물의 짝을 만들어 주기로 하고,', '외딴 오크니 섬에 작업장을 차렸다.'], 4: ['만들던 것을 바다에 버리고 오다', '바람에 밀려 아일랜드에 닿았다.'],
+   3: ['괴물의 짝을 만들어 주기로 하고,', '친구 클레르발과 영국으로 떠났다.', '그를 스코틀랜드에 남겨 두고', '혼자 오크니 섬에 작업장을 차렸다.'], 4: ['만들던 것을 바다에 버리고 오다', '바람에 밀려 아일랜드에 닿았다.'],
    5: ['엘리자베트와 결혼식을 올리고,', '에비앙의 여관에서 첫날밤을 맞았다.'], 6: ['아내와 아버지를 잃고', '가족이 묻힌 묘지를 찾았다.'],
-   7: ['괴물을 쫓아 몇 달을 헤맨 끝에', '북극까지 왔다.'], 8: ['얼음 위에서 월턴의 배에 구조되었다.'],
+   7: ['괴물을 쫓아 몇 달을 헤맨 끝에', '북극까지 왔다.'], 8: ['얼음 위에서', '북극 탐험대장 월턴의 배에 구조되었다.'],
    9: ['빅토르가 죽자, 괴물은', '지구의 최북단으로 떠났다.'] }]].forEach(([r, m]) => Object.entries(m).forEach(([i, l]) => { r[i].later = l; }));
 let route = 'creature', sel = 0;
 
@@ -626,6 +629,7 @@ function creditsTick() {
   if (rollY < -rollEl.offsetHeight) endCredits();
 }
 function endCredits() { credEl.classList.remove('on'); ending = 3; }
+document.querySelectorAll('.novel').forEach(l => l.addEventListener('pointerdown', e => e.stopPropagation()));
 credEl.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); endCredits(); });   // 크레딧 아무 데나 눌러도 건너뛰기 (폰은 버튼이 크레딧에 가려졌었음)
 
 function act() {

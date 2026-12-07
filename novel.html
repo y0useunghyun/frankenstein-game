@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>프랑켄슈타인 — 원문</title>
+<script>
+  (function(d) {
+    var config = { kitId: 'fkj7xvx', scriptTimeout: 3000, async: true },
+    h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
+  })(document);
+</script>
+<style>
+  @font-face { font-family: Galmuri; src: url(Galmuri11.woff2) format('woff2'); }
+  html { background: #0b0a0d; color: #ece6d6; scroll-behavior: smooth; scrollbar-width: none; }
+  html::-webkit-scrollbar { display: none; }
+  body { margin: 0; font: 17px/2 'yoon-px-pixelbatang', Galmuri, serif; word-break: keep-all; }
+  main { width: min(36em, 88vw); margin: 0 auto; padding: 72px 0 120px; }
+  header { text-align: center; margin-bottom: 56px; }
+  header img { width: min(320px, 70vw); image-rendering: pixelated; }
+  header p { margin: .4em 0 0; color: #9a9ca4; font-size: .85em; }
+  nav { display: grid; gap: 1.2em; margin-bottom: 72px; font-family: Galmuri, monospace; font-size: .8em; }
+  nav b { display: block; color: #f1d54a; font-weight: normal; margin-bottom: .2em; }
+  nav a { color: #ece6d6; text-decoration: none; margin-right: 1em; white-space: nowrap; }
+  h2 { margin: 3.5em 0 .2em; font: 1.4em Galmuri, monospace; color: #f1d54a; text-align: center; }
+  h3 { margin: 3em 0 1em; font: 1em Galmuri, monospace; color: #9a9ca4; text-align: center; }
+  p { margin: 0 0 1em; }
+  .back { position: fixed; top: 12px; left: 12px; font: 14px Galmuri, monospace; color: #0b0a0d; background: #f1d54a; padding: 8px 12px; text-decoration: none; }
+</style>
+</head>
+<body>
+<a class="back" href="index.html">← 게임으로</a>
+<main>
+  <header><img src="title.png" alt="프랑켄슈타인"><p>메리 셸리 · 김선형 옮김</p></header>
+  <nav id="toc"></nav>
+  <article id="text"></article>
+</main>
+<script src="novel.js"></script>
+<script>
+  const N = window.NOVEL || '';
+  const BOOKS = [['제1권', ['편지 1', '편지 2', '편지 3', '편지 4', '1장', '2장', '3장', '4장', '5장', '6장', '7장']],
+    ['제2권', ['1장', '2장', '3장', '4장', '5장', '6장', '7장', '8장', '9장']],
+    ['제3권', ['1장', '2장', '3장', '4장', '5장', '6장', '7장']]];
+  const cuts = [];
+  let p = N.indexOf('제1권편지 1');
+  BOOKS.forEach(([book, chapters], b) => {
+    if (b) p = N.indexOf(book, p) + book.length; else p += book.length;
+    chapters.forEach(ch => { p = N.indexOf(ch, p); cuts.push({ book, ch, at: p, start: p + ch.length }); p += ch.length; });
+  });
+  const article = document.getElementById('text'), toc = document.getElementById('toc');
+  const paras = s => s.replace(/([.!?”] ?)(?=“)/g, '$1\n').replace(/(” ?)(?=[^\s,.\n])/g, '$1\n').split('\n').map(x => x.trim()).filter(Boolean);
+  let lastBook = '', navBook = null;
+  cuts.forEach((c, k) => {
+    const id = 's' + (k + 1);
+    if (c.book !== lastBook) {
+      const h = document.createElement('h2'); h.textContent = c.book; article.appendChild(h);
+      navBook = document.createElement('div'); navBook.innerHTML = `<b>${c.book}</b>`; toc.appendChild(navBook); lastBook = c.book;
+    }
+    const h = document.createElement('h3'); h.id = id; h.textContent = c.ch; article.appendChild(h);
+    const a = document.createElement('a'); a.href = '#' + id; a.textContent = c.ch; navBook.appendChild(a);
+    const end = k + 1 < cuts.length ? (cuts[k + 1].book !== c.book ? N.lastIndexOf(cuts[k + 1].book, cuts[k + 1].at) : cuts[k + 1].at) : N.length;
+    paras(N.slice(c.start, end)).forEach(t => { const el = document.createElement('p'); el.textContent = t; article.appendChild(el); });
+  });
+</script>
+</body>
+</html>
