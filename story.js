@@ -147,10 +147,10 @@ const DEATHS = {
           const s = m.spots.find(x => !m.seen.includes(x) && dist(me.x + 6, x) < 5);
           if (s) { m.seen = [...m.seen, s]; m.pause = 34; }
           me.x = Math.min(me.x, 252);
-          if (m.seen.length === 3 && !m.pause && m.ex >= 290 && ++m.k === 25) { m.k = 0; say('scream', '빅토르'); }
+          if (m.seen.length === 3 && !m.pause && m.ex >= 290 && ++m.k === 25) { m.k = 0; window.bgmHush && bgmHush(true); jolt(50, 11, '255,250,240'); say('scream', '빅토르'); }
           return;
         }
-        if (!read.has('bride')) { if (me.x > 300) say('bride', '빅토르'); return; }
+        if (!read.has('bride')) { if (me.x > 300) say('bride', '빅토르', () => jolt(36, 9, '200,215,255')); return; }
         if (!read.has('grin')) { m.lock = true; if (++m.k === 50) { m.lock = false; say('grin', '빅토르'); } return; }
         if (read.has('shot')) m.mx++;
       },
