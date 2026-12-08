@@ -244,10 +244,10 @@ const CREATURE = [
       { x: 0, q: 'ask', who: '괴물', auto: true }, { x: 0, q: 'south', who: '괴물', auto: true },
       { x: 0, q: 'agree', who: '빅토르', auto: true }, { x: 0, q: 'swear', who: '괴물', auto: true },
     ] },
-  { name: '북극', w: 380, fx: 'snow', last: true,
+  { name: '북극', w: 380, fx: 'snow',
     things: [
       { x: 75, q: 'ship', who: '월턴' },
-      { x: 300, q: 'floe', who: '괴물', draw(g) { R(g, 300 + raftX, 116, 30, 4, '#e8eef2'); R(g, 300 + raftX, 120, 30, 2, '#8fa0b2'); } },
+      { x: 0, q: 'floe', who: '괴물', auto: true },
     ] },
 ];
 
@@ -285,7 +285,7 @@ const ROUTES = { creature: CREATURE, victor: VROUTE };
 // 배경은 bg.js: near = 바닥·건물(카메라와 같이), far = 하늘·산(천천히, 패럴랙스)
 const PAR = 0.35;
 [[CREATURE[0], ART.lab], [CREATURE[1], ART.forest], [CREATURE[2], ART.cottage], [CREATURE[3], ART.village], [CREATURE[4], ART.glacier],
- [CREATURE[5], ART.arctic, g => ART.ship(g, 40)], [VROUTE[0], ART.bedroom], [VROUTE[1], ART.storm], [VROUTE[2], ART.glacier],
+ [CREATURE[5], { far: ART.arctic.far, near: (g, w) => ART.arctic.near(g, w, { iceEnd: w }) }, g => ART.ship(g, 40)], [VROUTE[0], ART.bedroom], [VROUTE[1], ART.storm], [VROUTE[2], ART.glacier],
  [VROUTE[3], ART.orkney], [VROUTE[4], { far: ART.arctic.far, near: (g, w) => ART.arctic.near(g, w, { iceEnd: w }) }, g => ART.ship(g, 470)]].forEach(([s, a, extra]) => {
   s.bg = (g, w) => { a.near(g, w); extra && extra(g); }; s.far = a.far;
 });
@@ -373,15 +373,18 @@ CREATURE[2].mech = {                                     // 오두막: 헛간(�
   },
 };
 CREATURE[3].mech = {
-  hint: () => '마을 사람들이 돌을 던집니다. 돌이 떨어진 틈에 달리세요 →',                                     // 마을: 날아오는 돌을 맞으면 뒤로 밀림
-  init(m) { m.th = [275, 395]; m.st = []; m.cd = 40; m.stun = 0; },
+  hint: () => read.has('door') ? '마을 사람들이 쫓아오며 돌을 던집니다. 돌이 떨어진 틈에 벌판으로 달아나세요 →' : '',
+  init(m) { m.th = []; m.st = []; m.cd = 30; m.stun = 0; },
   tick(m) {
+    if (!read.has('door')) return;
+    if (!m.th.length) m.th = [me.x - 60, me.x - 100];
     m.lock = m.stun > 0; if (m.stun) m.stun--;
-    if (--m.cd <= 0) { const x = m.th.find(x => x > me.x + 20 && x - me.x < 180); if (x) { m.st.push({ x, y: FLOOR - 14, vx: (me.x + 6 - x) / 48, vy: -2.1 }); m.cd = 50; } }
+    m.th = m.th.map(x => me.x - x > 56 ? x + 0.8 * PACE : x);
+    if (--m.cd <= 0) { const x = m.th.find(x => me.x - x < 170); if (x !== undefined) { m.st.push({ x: x + 8, y: FLOOR - 14, vx: (me.x + 40 - x) / 48, vy: -2.1 }); m.cd = 50; } }
     m.st = m.st.filter(o => { o.x += o.vx; o.y += o.vy; o.vy += 0.088;
-      if (dist(o.x, me.x + 6) < 6 && o.y > FLOOR - 24 && !m.stun) { me.x -= 22; m.stun = 34; return false; } return o.y < FLOOR; });
+      if (dist(o.x, me.x + 6) < 6 && o.y > FLOOR - 24 && !m.stun) { m.stun = 34; return false; } return o.y < FLOOR; });
   },
-  draw(m) { m.th.forEach(x => npc(VILLAGER[m.cd > 40 ? 1 : 0], x, -1)); m.st.forEach(o => R(ctx, o.x - 1, o.y - 1, 3, 3, '#6d6f78')); },
+  draw(m) { m.th.forEach(x => npc(VILLAGER[m.cd > 40 ? 1 : (me.x - x > 56 ? walk() : 0)], x, 1)); m.st.forEach(o => R(ctx, o.x - 1, o.y - 1, 3, 3, '#6d6f78')); },
 };
 CREATURE[4].mech = {
   hint: m => m.go && !read.has('peak') ? '나를 만든 사람이 앞서 걸어갑니다. 따라잡으세요 →' : '',                                     // 빙하: 앞서 걷는 빅토르를 따라잡음
@@ -395,14 +398,28 @@ CREATURE[4].mech = {
   draw(m) { if (m.go) npc(VICTOR[m.vx < 330 && !read.has('peak') ? walk() : 0], m.vx, read.has('peak') ? -1 : 1); },
 };
 CREATURE[5].mech = {
-  hint: () => read.has('ship') ? '빅토르가 썰매로 쫓아옵니다. 붙잡히기 전에 뗏목까지 가세요 →' : '',                                     // 북극: 썰매로 쫓아오는 빅토르보다 먼저 뗏목까지
-  init(m) { m.sx = -90; },
+  hint: () => !read.has('ship') ? '' : !read.has('floe') ? '빅토르가 썰매로 쫓아옵니다. 붙잡히기 전에 달아나세요 →' : '얼음이 갈라졌습니다. 북쪽으로 계속 달리세요 →',
+  init(m) { m.sx = -90; m.hideMe = 1; m.cw = 0; },
   tick(m) {
     if (!read.has('ship')) return;
     if (!m.go) { if (!keys.right) return; m.go = 1; }
-    m.sx += 0.78 * PACE; if (m.sx + 30 >= me.x) fail('붙잡혔다');
+    if (!read.has('floe')) {
+      m.sx += 0.78 * PACE; if (m.sx + 30 >= me.x) return fail('붙잡혔다');
+      if (me.x > 250) { m.crackX = me.x - 16; say('floe', '괴물'); }
+      return;
+    }
+    if (m.cw < 22) m.cw += 0.5;
+    if (m.sx + 66 < m.crackX) m.sx += 0.78 * PACE;
   },
-  draw(m) { if (read.has('ship') && m.sx > -70) sled(m.sx, VICTOR[0]); },
+  draw(m) {
+    if (m.crackX) {
+      const x0 = m.crackX - m.cw / 2;
+      R(ctx, x0, FLOOR, m.cw, HH - FLOOR, '#0a1220'); for (let y = FLOOR + 3; y < HH; y += 7) R(ctx, x0 + 2 + (t >> 3) % 3, y, Math.max(0, m.cw - 6), 1, '#1e3048');
+      for (let y = FLOOR; y < HH; y += 2) { R(ctx, x0 - 1 + ((y * 7) % 2), y, 1, 2, '#8fa0b2'); R(ctx, x0 + m.cw - ((y * 5) % 2), y, 1, 2, '#8fa0b2'); }
+    }
+    if (m.sx > -70) sled(m.sx, VICTOR[0]);
+    sled(me.x - 8, ME[0]);
+  },
 };
 
 // 빅토르의 길
@@ -645,7 +662,6 @@ function act() {
   const th = near(); if (!th) return;
   openBox(Q[th.q], th.who, () => {
     read.add(th.q);
-    if (th.q === 'floe') ending = 1;                    // 뗏목에 오르면 떠내려감
   });
 }
 const near = () => S().things.find(th => !th.auto && (!th.when || th.when()) && Math.abs(th.x - (me.x + 6)) < 14);
@@ -687,12 +703,7 @@ function update() {
   const s = S();
   if (title) title--;
   if (failT) { if (--failT === 0) enter(scene); return; }
-  if (ending === 1) {                                    // 괴물이 뗏목으로 걸어감
-    me.dir = 1; if (me.x < 306) { me.x += 0.6 * PACE; me.step += PACE; } else ending = 2;
-  } else if (ending === 2) {                             // 어둠 속으로
-    raftX += 0.35; me.x = 306 + raftX;
-    if (raftX > 120 && !box) { ending = 0; enter(scene + 1); }
-  } else if (ending === 4) {                             // 선실이 어두워지고 크레딧
+  if (ending === 4) {                             // 선실이 어두워지고 크레딧
     raftX += 1; if (raftX > 160) startCredits();
   } else if (!box) {
     const v = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
@@ -707,7 +718,7 @@ function update() {
     if (!p.run && Math.abs(p.x - me.x) < 46) p.run = me.x < p.x ? 1 : -1;
     if (p.run) { p.x += p.run * 1.6 * PACE; if (p.x < -20 || p.x > s.w + 20) p.gone = true; }
   });
-  const target = Math.max(0, Math.min(s.w - W, me.x - W / 2 + (ending === 2 ? 30 : 0)));
+  const target = Math.max(0, Math.min(s.w - W, me.x - W / 2));
   cam += (target - cam) * 0.12;
   if (s.fx === 'storm') { if (flash) flash--; else if (Math.random() < (M.seen !== undefined && read.has('lake') ? 0.014 : 0.006)) flash = 12; }   // 형체를 찾는 동안 번개 자주
   drops.forEach(d => { if (s.fx === 'rain' || s.fx === 'storm') { d.y += 4; d.x -= 1; } else { d.y += 0.4; d.x += Math.sin((t + d.y) * 0.03) * 0.3; }
@@ -734,7 +745,7 @@ function draw() {
     if (p.run && Math.abs(p.x - me.x) < 90) { ctx.fillStyle = '#ece6d6'; ctx.font = '12px Galmuri'; ctx.fillText('!', p.x + 3, FLOOR - 18); } } });
   s.mech && s.mech.draw(M);
   if (!M.hideMe) {
-  const sp = sprite((route === 'victor' ? VICTOR : ME)[(me.step >> 4) % 2]), mx = Math.round(me.x), my = FLOOR - sp.height + (ending === 2 ? -2 : 0);
+  const sp = sprite((route === 'victor' ? VICTOR : ME)[(me.step >> 4) % 2]), mx = Math.round(me.x), my = FLOOR - sp.height;
   ctx.save(); ctx.translate(mx, my); if (me.dir < 0) { ctx.scale(-1, 1); ctx.translate(-sp.width, 0); } ctx.globalAlpha = M.stun ? 0.5 + 0.5 * ((t >> 2) % 2) : 1; ctx.drawImage(sp, 0, 0); ctx.restore(); ctx.globalAlpha = 1;
   }
   s.things.forEach(th => {
