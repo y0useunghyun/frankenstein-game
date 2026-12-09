@@ -41,8 +41,7 @@
   .slide > .center:has(+ .box) { position: absolute; inset: 0 0 26% 0; height: auto; }
   .center { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2em; height: 100%; text-align: center; }
   .center .logo { width: 46%; image-rendering: pixelated; }
-  .qrcard { background: #2a2826; overflow: hidden; }
-  .qrcard .paper { position: absolute; inset: 0; font-size: .26em; line-height: 1.2; color: #4a4642; word-break: break-all; overflow: hidden; }
+  .qrcard { overflow: hidden; }
   .qrcard .qr { position: absolute; left: 50%; top: 50%; width: 22%; transform: translate(-50%, -50%); }
   .qrcard .v, .qrcard .m { position: absolute; width: 13%; image-rendering: pixelated; }
   .qrcard .v { left: 1%; top: -3%; transform: rotate(180deg); }
@@ -109,7 +108,6 @@
   </section>
 
   <section class="slide qrcard">
-    <div class="paper"></div>
     <img class="v" src="art/victor.png" alt="">
     <img class="m" src="art/monster.png" alt="">
     <img class="qr" src="art/talk/qr.png" alt="게임 QR">
@@ -127,7 +125,6 @@
 <script>
   const flow = document.getElementById('flow');
   { const N = window.NOVEL || '', k = N.indexOf('제1권편지 1'); flow.textContent = N.slice(k < 0 ? 0 : k).replace('제1권편지 1', '제1권 · 편지 1 — '); }
-  document.querySelector('.qrcard .paper').textContent = (window.NOVEL || '').slice(0, 20000);
   let flowY = 0;
   const flowTick = () => {
     if (document.body.classList.contains('landing')) {
