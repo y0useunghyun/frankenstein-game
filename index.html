@@ -92,7 +92,7 @@
   .peek { position: fixed; z-index: 20; width: clamp(64px, 9vw, 170px); image-rendering: pixelated; pointer-events: none; }
   .peek.v { left: 1.2vw; top: calc(clamp(64px, 9vw, 170px) * -.1); transform: rotate(180deg); }
   .peek.m { right: 1.6vw; bottom: calc(clamp(64px, 9vw, 170px) * -.05); }
-  body.port .peek { display: none; }
+  body:not(.landing) .peek { display: none; }
 </style>
 </head>
 <body class="landing">
