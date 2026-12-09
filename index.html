@@ -89,10 +89,15 @@
   .pad button:active { background: #ece6d6; color: #0b0a0d; }
   #padL { left: 12px; } #padR { right: 12px; }
   @media (pointer: coarse) { .pad { display: flex; } }
+  .peek { position: fixed; z-index: 20; width: clamp(64px, 9vw, 170px); image-rendering: pixelated; pointer-events: none; }
+  .peek.v { left: 1.2vw; top: calc(clamp(64px, 9vw, 170px) * -.1); transform: rotate(180deg); }
+  .peek.m { right: 1.6vw; bottom: calc(clamp(64px, 9vw, 170px) * -.05); }
+  body.port .peek { display: none; }
 </style>
 </head>
 <body class="landing">
 <div id="turn"><i></i>폰을 세로로 들어 주세요</div>
+<img class="peek v" src="art/victor.png" alt=""><img class="peek m" src="art/monster.png" alt="">
 <div id="front"><div id="flow"></div></div>
 <div id="app">
 <div id="stage">

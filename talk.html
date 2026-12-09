@@ -43,9 +43,9 @@
   .center .logo { width: 46%; image-rendering: pixelated; }
   .qrcard { overflow: hidden; }
   .qrcard .qr { position: absolute; left: 50%; top: 50%; width: 22%; transform: translate(-50%, -50%); }
-  .qrcard .v, .qrcard .m { position: absolute; width: 13%; image-rendering: pixelated; }
-  .qrcard .v { left: 1%; top: -3%; transform: rotate(180deg); }
-  .qrcard .m { right: 2%; bottom: -1%; }
+  .peek { position: fixed; z-index: 20; width: clamp(64px, 9vw, 170px); image-rendering: pixelated; pointer-events: none; }
+  .peek.v { left: 1.2vw; top: calc(clamp(64px, 9vw, 170px) * -.1); transform: rotate(180deg); }
+  .peek.m { right: 1.6vw; bottom: calc(clamp(64px, 9vw, 170px) * -.05); }
   .hero { position: absolute; left: 50%; transform: translateX(-50%); bottom: 26%; height: 66%; image-rendering: pixelated; }
   .start { font-size: .8em; color: #0b0a0d; background: #f1d54a; padding: .6em 1.4em; text-decoration: none; }
   #front { position: fixed; inset: 0; overflow: hidden; display: none; }
@@ -61,6 +61,7 @@
 </style>
 </head>
 <body>
+<img class="peek v" src="art/victor.png" alt=""><img class="peek m" src="art/monster.png" alt="">
 <div id="front"><div id="flow"></div></div>
 <div id="stage">
 
@@ -108,8 +109,6 @@
   </section>
 
   <section class="slide qrcard">
-    <img class="v" src="art/victor.png" alt="">
-    <img class="m" src="art/monster.png" alt="">
     <img class="qr" src="art/talk/qr.png" alt="게임 QR">
   </section>
 
