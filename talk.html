@@ -45,6 +45,7 @@
   .qrcard .qr { position: absolute; left: 50%; top: 50%; width: 22%; transform: translate(-50%, -50%); }
   .peek { position: fixed; z-index: 20; width: clamp(64px, 9vw, 170px); image-rendering: pixelated; pointer-events: none; }
   .peek.v { left: 1.2vw; top: calc(clamp(64px, 9vw, 170px) * -.1); transform: rotate(180deg); }
+  body:not(.peeking) .peek { display: none; }
   .peek.m { right: 1.6vw; bottom: calc(clamp(64px, 9vw, 170px) * -.05); }
   .hero { position: absolute; left: 50%; transform: translateX(-50%); bottom: 26%; height: 66%; image-rendering: pixelated; }
   .start { font-size: .8em; color: #0b0a0d; background: #f1d54a; padding: .6em 1.4em; text-decoration: none; }
@@ -144,6 +145,7 @@
     i = Math.min(Math.max(n, 0), slides.length - 1);
     slides.forEach((s, k) => s.classList.toggle('on', k === i));
     document.body.classList.toggle('landing', i === 0);
+    document.body.classList.toggle('peeking', i === 0 || i >= slides.length - 2);
     history.replaceState(null, '', '#' + i);
   };
   addEventListener('keydown', e => {
