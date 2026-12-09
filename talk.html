@@ -41,6 +41,12 @@
   .slide > .center:has(+ .box) { position: absolute; inset: 0 0 26% 0; height: auto; }
   .center { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2em; height: 100%; text-align: center; }
   .center .logo { width: 46%; image-rendering: pixelated; }
+  .qrcard { background: #2a2826; overflow: hidden; }
+  .qrcard .paper { position: absolute; inset: 0; font-size: .26em; line-height: 1.2; color: #4a4642; word-break: break-all; overflow: hidden; }
+  .qrcard .qr { position: absolute; left: 50%; top: 50%; width: 22%; transform: translate(-50%, -50%); }
+  .qrcard .v, .qrcard .m { position: absolute; width: 13%; image-rendering: pixelated; }
+  .qrcard .v { left: 1%; top: -3%; transform: rotate(180deg); }
+  .qrcard .m { right: 2%; bottom: -1%; }
   .hero { position: absolute; left: 50%; transform: translateX(-50%); bottom: 26%; height: 66%; image-rendering: pixelated; }
   .start { font-size: .8em; color: #0b0a0d; background: #f1d54a; padding: .6em 1.4em; text-decoration: none; }
   #front { position: fixed; inset: 0; overflow: hidden; display: none; }
@@ -102,6 +108,13 @@
     <div class="box">빅토르는 자기가 만든 괴물에게 쫓기며<br>가족과 친구를 하나씩 잃어 갑니다.</div>
   </section>
 
+  <section class="slide qrcard">
+    <div class="paper"></div>
+    <img class="v" src="art/victor.png" alt="">
+    <img class="m" src="art/monster.png" alt="">
+    <img class="qr" src="art/talk/qr.png" alt="게임 QR">
+  </section>
+
   <section class="slide">
     <div class="center">
       <img class="logo" src="title.png" alt="프랑켄슈타인">
@@ -114,6 +127,7 @@
 <script>
   const flow = document.getElementById('flow');
   { const N = window.NOVEL || '', k = N.indexOf('제1권편지 1'); flow.textContent = N.slice(k < 0 ? 0 : k).replace('제1권편지 1', '제1권 · 편지 1 — '); }
+  document.querySelector('.qrcard .paper').textContent = (window.NOVEL || '').slice(0, 20000);
   let flowY = 0;
   const flowTick = () => {
     if (document.body.classList.contains('landing')) {
